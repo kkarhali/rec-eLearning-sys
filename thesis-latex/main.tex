@@ -1,0 +1,60 @@
+% =====================================================================
+%  نظام توصية للتعليم الإلكتروني القائم على تحليل سلوك المستخدم
+%  رسالة ماجستير في علوم الوب — الجامعة الافتراضية السورية
+%  التجميع: latexmk (XeLaTeX + biber) — انظر README.md
+% =====================================================================
+\documentclass[12pt,a4paper,oneside,openany]{book}
+\input{preamble}
+\input{macros}
+\input{generated/values}
+\graphicspath{{figures/}{../deliverables/03-analysis-design/diagrams/}{../deliverables/05-user-guide/screenshots/}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- المقدمات
+\frontmatter
+\pagenumbering{alph}
+\input{front/titlepage}
+\input{front/disclosure}
+\input{front/acknowledgements}
+\input{front/abstract-ar}
+\input{front/abstract-en}
+
+{\setstretch{1.05}
+\tableofcontents
+\listoftables
+\listoffigures
+}
+\input{front/abbreviations}
+
+% ---------------------------------------------------------------- الفصول
+\mainmatter
+\input{chapters/ch1-introduction}
+\input{chapters/ch2-literature}
+\input{chapters/ch3-methodology}
+\input{chapters/ch4-design}
+\input{chapters/ch5-results}
+\input{chapters/ch6-discussion}
+\input{chapters/ch7-conclusion}
+
+% ---------------------------------------------------------------- المراجع
+\cleardoublepage
+\chapter*{المراجع}
+\addcontentsline{toc}{chapter}{المراجع}
+\markboth{المراجع}{}
+\begin{english}
+\printbibliography[heading=none]
+\end{english}
+
+% ---------------------------------------------------------------- الملاحق
+\appendix
+\inappendixtrue
+% \appendix يعيد تعريف \thechapter بالترقيم الأبجدي (ا، ب، ...)؛ يُعاد إلى حرف الملحق (أ، ب، ...)
+\renewcommand{\thechapter}{\appendixletter}
+\input{appendices/appA-literature-matrix}
+\input{appendices/appB-examples}
+\input{appendices/appC-requirements}
+\input{appendices/appD-registered}
+\input{appendices/appE-details}
+
+\end{document}

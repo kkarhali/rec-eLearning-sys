@@ -1,0 +1,7 @@
+# latexmk configuration: XeLaTeX + biber, auxiliary files in build/
+$pdf_mode = 5;                 # xelatex -> xdv -> pdf
+$xelatex = 'xelatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$bibtex_use = 2;
+$biber = 'biber %O %S';
+$out_dir = 'build';
+$max_repeat = 6;

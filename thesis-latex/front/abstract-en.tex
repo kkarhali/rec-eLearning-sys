@@ -1,0 +1,20 @@
+\begingroup\titlespacing*{\chapter}{0pt}{0pt}{0.7cm}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{\en{Abstract}}
+\markboth{\en{Abstract}}{}
+\setstretch{1.12}
+\begin{english}
+\setlength{\parindent}{1.4em}
+
+This thesis asks what the analysis of learner behaviour adds to within-course resource recommendation beyond what the course schedule itself dictates. To answer it, a behaviour-based recommender was built and evaluated on the Open University Learning Analytics Dataset (OULAD): nine 2013 presentations for development and thirteen 2014 presentations for a single confirmatory run, carried out after the design was frozen and the hypotheses and decision rule were registered.
+
+On the confirmatory presentations the frozen behavioural hybrid did not outperform recent popularity, the number of learners who accessed a resource in the last few days, in discovering new resources. The verdict is inconclusive: the design cannot detect, with \pct{80} power, an effect smaller than \val{mde.H1} in NDCG@10. The upper bound of the \pct{95} confidence interval for the difference is \val{conf.H1.hi} with presentations as units and \val{conf.H1.course.hi} with courses as units. A weighted behavioural signal improved matrix factorisation over a binary signal by \val{conf.H2a.delta} in all thirteen presentations; the finding holds inside that model, which remained far below recent popularity. A superiority of a light recurrent network over a basket-based nearest-neighbour method by the practical threshold of \val{frz.delta} or more was excluded; this is the weakest of the four verdicts. Behavioural features added a positive, significant difference of \val{conf.H4a.delta} in ROC-AUC to click counting when predicting at-risk learners at day 56, below the practical threshold.
+
+Behaviour was represented as unordered day baskets and a nested family of implicit signals. Models were compared with ten baselines tuned under one budget, using a global temporal split, full-catalogue ranking, and the presentation as the unit of analysis. The system comprises a reproducible experiment pipeline and an Arabic replay interface for learners and instructors.
+
+The contributions are a controlled measurement of what personalisation adds over a time-aware popularity baseline on public educational logs, an ablation of behavioural weighting, and a pre-registered evaluation protocol. No superiority over the strongest baseline, no educational effect, and no generalisation beyond OULAD is claimed. The work was produced with the assistance of an AI tool, as detailed in the disclosure statement.
+
+\medskip
+\noindent\textbf{Keywords:} recommender systems; user behaviour analysis; implicit feedback; recent popularity; offline evaluation; pre-registration; learning analytics; OULAD.
+\end{english}
+\par\endgroup

@@ -1,0 +1,76 @@
+\chapter*{المختصرات والمصطلحات}
+\addcontentsline{toc}{chapter}{المختصرات والمصطلحات}
+\markboth{المختصرات والمصطلحات}{}
+
+\subsection*{المختصرات}
+
+\begingroup
+\small
+\begin{longtable}{l>{\raggedright\arraybackslash}p{6.4cm}R{5.6cm}}
+\toprule
+المختصر & أصله & المقابل العربي \\
+\midrule
+\endhead
+\en{AUC} & \en{Area Under the Curve} & المساحة تحت المنحنى \\
+\en{BPR} & \en{Bayesian Personalized Ranking} & الترتيب الشخصي البايزي \\
+\en{CART} & \en{Classification and Regression Trees} & أشجار التصنيف والانحدار \\
+\en{CBF} & \en{Content-Based Filtering} & التصفية بالمحتوى \\
+\en{EASE} & \en{Embarrassingly Shallow Autoencoder} & نموذج خطي من عنصر إلى عنصر بحل مغلق \\
+\en{FNR}، \en{FPR} & \en{False Negative / Positive Rate} & معدل السلب الكاذب، ومعدل الإيجاب الكاذب \\
+\en{FR}، \en{NFR} & \en{(Non-)Functional Requirement} & متطلب وظيفي، ومتطلب غير وظيفي \\
+\en{GRU} & \en{Gated Recurrent Unit} & الوحدة المتكررة ذات البوابات \\
+\en{HR@K} & \en{Hit Rate at K} & معدل الإصابة عند أول $K$ \\
+\en{kNN} & \en{k-Nearest Neighbours} & الجيران الأقربون \\
+\en{MDE80} & \en{Minimum Detectable Effect at 80\% power} & الحد الأدنى للأثر القابل للكشف بقوة \pct{80} \\
+\en{MRR} & \en{Mean Reciprocal Rank} & متوسط مقلوب الرتبة \\
+\en{NDCG@K} & \en{Normalized Discounted Cumulative Gain at K} & الكسب التراكمي المخصوم المطبَّع عند أول $K$ \\
+\en{OULAD} & \en{Open University Learning Analytics Dataset} & مجموعة بيانات تحليلات التعلم للجامعة المفتوحة \\
+\en{RNN} & \en{Recurrent Neural Network} & الشبكة العصبونية المتكررة \\
+\en{ROC} & \en{Receiver Operating Characteristic} & خاصية تشغيل المستقبِل \\
+\en{RQ} & \en{Research Question} & سؤال بحثي \\
+\en{SKNN} & \en{Session-based kNN} & الجيران على السلال \\
+\en{VLE} & \en{Virtual Learning Environment} & بيئة التعلم الافتراضية \\
+\en{WCAG} & \en{Web Content Accessibility Guidelines} & إرشادات إمكانية الوصول إلى محتوى الوب \\
+\en{WRMF} & \en{Weighted Regularized Matrix Factorization} & تحليل المصفوفات الموزون للتغذية الضمنية \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection*{المصطلحات}
+
+يُذكر المقابل الإنكليزي لكل مصطلح عند أول وروده في المتن. وفي ثلاثة مواضع تخالف هذه النسخة لفظ الوثائق السابقة للرسالة، وهي معلَّمة.
+
+\begingroup
+\small
+\begin{longtable}{R{3.5cm}>{\raggedright\arraybackslash}p{3.3cm}R{7.0cm}}
+\toprule
+المصطلح & بالإنكليزية & معناه في هذه الرسالة \\
+\midrule
+\endhead
+العرض & \en{presentation} & نسخة زمنية من مقرر، يدل رمزها على المقرر وسنة بدئه وشهره \\
+المتعلم & \en{learner} & تسجيل طالب في عرض بعينه \\
+المورد & \en{resource} & عنصر غير تنقلي في بيئة التعلم الافتراضية للعرض \\
+الكتالوج & \en{catalogue} & موارد العرض غير التنقلية التي وصل إليها متعلم واحد على الأقل حتى نقطة القطع \\
+سلة اليوم & \en{day basket} & مجموعة موارد الكتالوج التي وصل إليها متعلم في يوم واحد، بلا ترتيب \\
+الإشارة الضمنية & \en{implicit signal} & مقدار يُشتق من سجل الوصول ويُعامَل دليلاً على التفضيل \\
+الشعبية الآنية & \en{recent popularity} & عدد المتعلمين المختلفين الذين وصلوا إلى المورد في آخر $w$ يوماً \\
+شعبية العنقود & \en{cluster popularity} & الشعبية الآنية محسوبةً بين من يشاركون المتعلم عنقوده \\
+التخصيص & \en{personalization} & أن تتبع التوصيةُ تاريخ المتعلم الفردي. في الوثائق السابقة: «الشخصنة» \\
+أرضية التخصيص & \en{personalization floor} & قاعدة تُلزم الهجين بمكوّن يقرأ تاريخ المتعلم إن لم يُقبل واحد. في الوثائق السابقة: «أرضية الشخصنة» \\
+العيّنات السالبة & \en{sampled negatives} & مرشحون يُسحبون عشوائياً مما لم يصل إليه المتعلم ليُرتَّب الهدف بينهم. في الوثائق السابقة: «السوالب المعيَّنة» \\
+الاستئصال & \en{ablation} & حذف جزء من النموذج أو الإشارة لقياس ما كان يضيفه \\
+نقطة القطع & \en{cut point} & يوم العرض الذي يفصل التدريب عن الاختبار، وهو واحد للمتعلمين جميعاً \\
+الطيّة & \en{fold} & زوج (عرض، نقطة قطع) \\
+مهمة الموارد الجديدة & \en{discovery task} & ترتيب ما لم يزره المتعلم قبل القطع؛ المهمة الأساسية \\
+مهمة «أي وصول» & \en{any-access task} & ترتيب الكتالوج كله، والإعادات من الأهداف؛ المهمة الثانوية \\
+التطوير، والتأكيد & \en{development, confirmation} & عروض 2013 التي جرى عليها كل اختيار، وعروض 2014 التي اختُبرت عليها الفرضيات مرة واحدة \\
+التسجيل المسبق & \en{pre-registration} & كتابة الفرضيات والمقياس وقاعدة الحكم قبل رؤية بيانات الاختبار \\
+التجميد & \en{freeze} & تثبيت التصميم كله في ملف إعداد ونسخة شيفرة قبل التشغيل التأكيدي \\
+العتبة العملية $\delta$ & \en{smallest effect of interest} & أصغر فرق يُعدّ ذا قيمة عملية، مثبَّت قبل البيانات \\
+الحكم & \en{verdict} & ما تخرجه قاعدة الحكم المسجلة لفرضية: مؤكَّدة، أو مدحوضة عملياً، أو غير حاسمة، وما يلحق بها في الفرضية الثنائية الاتجاه \\
+التحليل اللاحق & \en{post-hoc analysis} & تحليل أُجري بعد قفل النتائج، خارج عائلة الفرضيات المصحَّحة \\
+نمط إعادة التشغيل & \en{replay mode} & حساب ما كان النظام سيوصي به في يوم ماضٍ بما كان معروفاً يومها \\
+درجة الخطر النسبية & \en{relative risk score} & ناتج نموذج ملامح السلوك غير معايَر؛ يرتّب المتعلمين ولا يُقرأ احتمالاً \\
+\bottomrule
+\end{longtable}
+\endgroup

@@ -16,3 +16,8 @@ data/cache/
 artifacts/
 data/repro_snapshot/
 .~lock.*#
+
+# LaTeX build output
+thesis-latex/build/
+thesis-latex/build-*/
+thesis-latex/_test-*.tex

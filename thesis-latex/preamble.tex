@@ -1,0 +1,110 @@
+% =====================================================================
+%  preamble.tex — الحزم والخطوط وتنسيق الصفحة
+%  يُجمَّع بـ XeLaTeX + biber (انظر README.md و latexmkrc)
+%  ترتيب التحميل مقصود: hyperref قبل polyglossia (التي تحمّل bidi)،
+%  و biblatex بعد polyglossia.
+% =====================================================================
+
+% ---------- الصفحة ----------
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.5cm,right=3.2cm,
+            headheight=20pt,footskip=1.2cm]{geometry}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage{iftex}
+
+% ---------- الرياضيات ----------
+\usepackage{amsmath,amssymb,mathtools}
+
+% ---------- الجداول والأشكال ----------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{array,booktabs,longtable,multirow,tabularx,makecell}
+\usepackage{float,placeins}
+\usepackage[font=small,labelfont=bf,labelsep=colon,skip=6pt]{caption}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{refcount}
+\usepackage{adjustbox}
+
+% ---------- الرسوم ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing,patterns}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+
+% ---------- العناوين والترويسات ----------
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+% ---------- الروابط (قبل polyglossia/bidi) ----------
+\usepackage[unicode,hidelinks,bookmarksnumbered,pdfencoding=auto]{hyperref}
+
+% ---------- الخطوط واللغات ----------
+\usepackage{fontspec}
+\usepackage[math-style=ISO,bold-style=ISO]{unicode-math}
+\usepackage{polyglossia}
+\setmainlanguage[numerals=maghrib,calendar=gregorian]{arabic}
+\setotherlanguage{english}
+
+\newfontfamily\arabicfont[Script=Arabic,Ligatures=TeX,Scale=1.12]{Amiri}
+\newfontfamily\arabicfontsf[Script=Arabic,Scale=0.95]{Noto Naskh Arabic}
+\newfontfamily\arabicfonttt[Script=Arabic,Scale=0.86]{DejaVu Sans Mono}
+\newfontfamily\englishfont[Ligatures=TeX,Scale=1.0]{TeX Gyre Termes}
+\newfontfamily\englishfontsf[Ligatures=TeX,Scale=0.95]{TeX Gyre Heros}
+\newfontfamily\englishfonttt[Scale=0.86]{DejaVu Sans Mono}
+\setmainfont[Ligatures=TeX,Scale=1.0]{TeX Gyre Termes}
+\setsansfont[Ligatures=TeX,Scale=0.95]{TeX Gyre Heros}
+\setmonofont[Scale=0.86]{DejaVu Sans Mono}
+\setmathfont[Scale=1.0]{TeX Gyre Termes Math}
+
+% ---------- المراجع: IEEE رقمي بترتيب الظهور ----------
+\usepackage[style=ieee,backend=biber,sorting=none,language=english,
+            autolang=none,maxbibnames=6,minbibnames=6,dashed=false,
+            doi=true,url=true,isbn=false]{biblatex}
+\addbibresource{references.bib}
+\DefineBibliographyStrings{english}{andothers={et al\adddot}}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{4pt}
+
+% ---------- التباعد ----------
+\setstretch{1.22}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0.25em plus 0.1em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=8000 \widowpenalty=8000
+\raggedbottom
+
+% ---------- القوائم ----------
+\setlist{itemsep=0.15em,topsep=0.4em,parsep=0.1em}
+\setlist[enumerate,1]{label=\arabic*.,leftmargin=*,rightmargin=0pt}
+
+% ---------- الجداول ----------
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedleft\arraybackslash}X}
+\AtBeginEnvironment{table}{\small}
+\AtBeginEnvironment{longtable}{\small}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+
+% ---------- ألوان الرسوم (تبقى مقروءة عند الطباعة بالأبيض والأسود) ----------
+\definecolor{thesisblue}{HTML}{1F4E79}
+\definecolor{thesisteal}{HTML}{2A7F7F}
+\definecolor{thesisorange}{HTML}{C0621F}
+\definecolor{thesisgray}{HTML}{6B7280}
+\definecolor{thesislight}{HTML}{E5ECF4}
+\pgfplotsset{
+  thesis/.style={
+    width=0.92\linewidth, height=6.2cm,
+    scaled ticks=false,
+    tick label style={font=\footnotesize,/pgf/number format/fixed,/pgf/number format/precision=3},
+    label style={font=\small},
+    legend style={font=\footnotesize,draw=none,fill=none},
+    axis line style={thesisgray}, tick style={thesisgray},
+    grid=major, grid style={thesisgray!18},
+  }
+}

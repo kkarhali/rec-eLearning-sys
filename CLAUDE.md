@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   ملفات `results/conf2014/` للقراءة فقط. مرجع سلامة مخرجات الطور 2 هو commit `86c0885` (D-97). `--phase 2` ممنوع في التأكيدي،
   و`--resume` هو المسار الوحيد بعد تعطل بيئي.
 - **لا رقم يدوي في الأطروحة:** كل رقم يأتي من `results/` عبر `scripts/thesis/`. أرقام الواجهة توضيحية ولا يُستشهد بها.
-- **سجل القرارات D-01…D-135** في `.claude/skills/academic-supervisor-basel-alkhatib/references/thesis-context.md`، والـADR في
+- **سجل القرارات D-01…D-150** في `.claude/skills/academic-supervisor-basel-alkhatib/references/thesis-context.md`، والـADR في
   `docs/decisions/` (ADR-004 يسود عند التعارض)، والمحاضر في `docs/meetings/`. قاعدة الفريق: لا قرار افتراضي؛ ما لا نص فيه يُحسم
   بمهارة المشرف المحاكى `academic-supervisor-basel-alkhatib`، ويُراجَع بمهارة `peer-reviewer-colleague`.
   محضر المناقشة التجريبية وتصويباتها في `docs/defense/`، والجلسة الثانية على النسخة المصحّحة وقرارها في `docs/defense/session2/`، والثالثة على النسخة الأخيرة وقرارها (4.00، قبول مع تعديلات طفيفة وشرط جديد أ-9) في `docs/defense/session3/`.
@@ -130,6 +130,27 @@ python3 scripts/build_pptx.py                           # عرض المناقش�
 معيار قبول خط الأطروحة: إعادة الخطوات 1–3 على نسخة نظيفة لا تغيّر شيئاً في `docs/working/06-thesis/` (`git diff`).
 مصادر الأطروحة Markdown في `docs/working/06-thesis/`؛ لا تعدّل §5-8 ولا الملحق د يدوياً (عدّل `scripts/thesis/templates/`).
 `make_tables.py` يوقف التشغيل عند أي اختلاف مع ملفات النتائج أو بصمات LOCK.
+
+## نسخة LaTeX من الأطروحة (`thesis-latex/`)
+
+نسخة ثانية من الأطروحة، أُعيدت صياغتها كاملة بـLaTeX (XeLaTeX + polyglossia + biblatex-ieee) على الفرع `kk_auto_/beautiful-curie-aykso7`.
+لا تغيّر رقماً ولا حكماً، وخط Word أعلاه لم يُمسّ ويبقى السجل المرجعي للنص المسجل. قراراتها D-136…D-150 في
+`docs/meetings/2026-11-29-meeting-latex-edition.md`. **مسودة أداة**: تنتظر تبنّي الطالب واعتماد المشرف الفعلي (`thesis-latex/README.md`).
+
+```bash
+make -C thesis-latex            # gen_values + gen_registered + gen_appendix_a + lint + latexmk → thesis-latex/build/main.pdf
+make -C thesis-latex check      # لا يكتب شيئاً: generated/ مطابق لـresults/، والمتن بلا أرقام يدوية
+```
+
+- **الأرقام:** `scripts/thesis/latex/gen_values.py` يقرأ `results/` وحدها ويكتب `thesis-latex/generated/` (لا يُحرَّر يدوياً)، ويتوقف إن لم تطابق
+  بصمات الملفات الـ34 ملف LOCK أو فشل فحص متقاطع. المتن يستعمل `\val{key}` (ابحث عن المفاتيح في `generated/VALUES.md`)؛ ولإضافة رقم يُضاف
+  مفتاح في `scripts/thesis/latex/sec_{dev,conf,post}.py`. الأصناف الأخرى: `\lit{}` (منقول عن مرجع)، `\dsg{}` (ثابت تصميم)، `\ex{}` (مثال في الملحق ب).
+- **الفاحص:** `lint_numbers.py` يرفض أي عدد عشري خارج هذه الأوامر، ورموز القرارات (D-xx) في المتن، وعبارتَي «نتيجة سلبية» و«شبه مدحوضة».
+- **RTL:** العشري والسالب والنطاق في نمط الرياضيات أو `\lrnum{}`؛ اللاتيني المتعدد الكلمات في `\en{}`؛ الملفات والمعرّفات في `\code{}`.
+  ترتيب تحميل الحزم في `preamble.tex` مقصود (hyperref قبل polyglossia، وbiblatex بعدها).
+- **المصطلحات:** «التخصيص» و«أرضية التخصيص» و«العيّنات السالبة» (بدل «الشخصنة» و«السوالب المعيَّنة»)؛ النص المسجل في الملحق د يبقى بلفظه لأنه اقتباس
+  يستخرجه `gen_registered.py` من إيداع التجميد.
+- كل جدول وشكل يذكر صنف دليله في مصدره: مقفل، أو الطور الثاني (مرجعه `86c0885`)، أو لاحق، أو تطوير. لا يُخلط صنف بآخر في النثر.
 
 ## المخرجات
 

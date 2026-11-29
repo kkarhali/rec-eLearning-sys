@@ -1,0 +1,161 @@
+% =====================================================================
+%  macros.tex — الترقيم، العناوين، وماكروهات المحتوى
+% =====================================================================
+\makeatletter
+
+% ---------- اتجاه الأرقام المركّبة ----------
+% الأرقام المركّبة (3-5-2) والعشرية تُكتب من اليسار إلى اليمين داخل النص العربي.
+\DeclareRobustCommand{\lrnum}[1]{\LR{#1}}
+\pdfstringdefDisableCommands{\def\lrnum#1{#1}\def\LR#1{#1}\def\RL#1{#1}%
+  \def\en#1{#1}\def\code#1{#1}}
+
+% ---------- أسماء الفصول والملاحق ----------
+\newcommand{\chapterordinal}{%
+  \ifcase\value{chapter}\or الأول\or الثاني\or الثالث\or الرابع\or الخامس\or
+  السادس\or السابع\or الثامن\or التاسع\or العاشر\fi}
+\newcommand{\appendixletter}{%
+  \ifcase\value{chapter}\or أ\or ب\or ج\or د\or هـ\or و\or ز\or ح\fi}
+\newif\ifinappendix \inappendixfalse
+
+% في الفصول: «3-5-2» من اليسار إلى اليمين. في الملاحق: «أ-1» بحرف الملحق يميناً.
+\newcommand{\thesis@num}[1]{\ifinappendix\appendixletter-#1\else\lrnum{\arabic{chapter}-#1}\fi}
+\renewcommand{\thechapter}{\ifinappendix\appendixletter\else\arabic{chapter}\fi}
+\renewcommand{\thesection}{\thesis@num{\arabic{section}}}
+\renewcommand{\thesubsection}{\ifinappendix\appendixletter-\lrnum{\arabic{section}-\arabic{subsection}}\else
+  \lrnum{\arabic{chapter}-\arabic{section}-\arabic{subsection}}\fi}
+\renewcommand{\thetable}{\thesis@num{\arabic{table}}}
+\renewcommand{\thefigure}{\thesis@num{\arabic{figure}}}
+% polyglossia تعيد تعريف \theequation عند تفعيل العربية، فيُعاد تعريفها بعدها
+\newcommand{\thesis@eqnum}{\renewcommand{\theequation}{\thesis@num{\arabic{equation}}}}
+\AtBeginDocument{\thesis@eqnum}
+\csgappto{blockextras@arabic}{\thesis@eqnum}
+\csgappto{inlineextras@arabic}{\thesis@eqnum}
+% مراسي hyperref بلا أوامر تنسيق
+\newcommand{\thesis@H}{\ifinappendix A\fi\arabic{chapter}}
+\renewcommand{\theHchapter}{\thesis@H}
+\renewcommand{\theHsection}{\thesis@H.\arabic{section}}
+\renewcommand{\theHsubsection}{\thesis@H.\arabic{section}.\arabic{subsection}}
+\renewcommand{\theHtable}{\thesis@H.\arabic{table}}
+\renewcommand{\theHfigure}{\thesis@H.\arabic{figure}}
+\renewcommand{\theHequation}{\thesis@H.\arabic{equation}}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- تسميات عربية ----------
+\gappto\captionsarabic{%
+  \renewcommand{\chaptername}{الفصل}%
+  \renewcommand{\appendixname}{الملحق}%
+  \renewcommand{\contentsname}{المحتويات}%
+  \renewcommand{\listfigurename}{قائمة الأشكال}%
+  \renewcommand{\listtablename}{قائمة الجداول}%
+  \renewcommand{\figurename}{الشكل}%
+  \renewcommand{\tablename}{الجدول}%
+  \renewcommand{\bibname}{المراجع}%
+}
+
+% ---------- تنسيق العناوين ----------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\raggedright}
+  {\LARGE\ifinappendix الملحق \appendixletter\else الفصل \chapterordinal\fi}
+  {0.6em}
+  {\Huge}
+  [\vspace{0.5em}{\color{thesisgray}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{1.5cm}{1.4cm}
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\bfseries\raggedright}{}{0pt}{\Huge}
+  [\vspace{0.5em}{\color{thesisgray}\titlerule[0.8pt]}]
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}[.\enspace]
+\titlespacing*{\section}{0pt}{1.6em plus 0.4em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.2em plus 0.3em}{0.5em}
+\titlespacing*{\subsubsection}{\parindent}{0.8em}{0pt}
+
+% ---------- الترويسة والتذييل ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\ifinappendix الملحق \appendixletter\else الفصل \chapterordinal\fi: #1}{}}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\makeatother
+
+% =====================================================================
+%  ماكروهات المحتوى
+% =====================================================================
+
+% نص لاتيني متعدد الكلمات داخل الفقرة العربية
+\newcommand{\en}[1]{\textenglish{#1}}
+% اسم ملف أو معرّف برمجي
+\newcommand{\code}[1]{\LR{\texttt{#1}}}
+% رمز عرض مقرر مثل FFF\_2013J
+\newcommand{\pres}[1]{\LR{\texttt{\small #1}}}
+
+% ---------- مصدر كل رقم ----------
+% \val{key}   : رقم ناتج من results/ (يولّده scripts/thesis/latex/gen_values.py)
+% \lit{x}     : رقم منقول من مرجع منشور كما أورده مؤلفوه
+% \dsg{x}     : ثابت تصميم مسجَّل (عتبة، نقطة قطع، حجم شبكة)
+% كلها تُطبع في نمط الرياضيات فتبقى من اليسار إلى اليمين.
+\makeatletter
+\newcommand{\DefVal}[2]{\expandafter\gdef\csname val@#1\endcsname{#2}}
+\newcommand{\val}[1]{%
+  \ifcsname val@#1\endcsname\ensuremath{\csname val@#1\endcsname}%
+  \else\textbf{??#1??}\PackageWarning{thesis}{Undefined value key: #1}\fi}
+% القيمة الخام بلا نمط رياضيات (للاستعمال داخل معادلة أو pgfplots)
+\newcommand{\rawval}[1]{\csname val@#1\endcsname}
+\makeatother
+\newcommand{\lit}[1]{\ensuremath{#1}}
+\newcommand{\dsg}[1]{\ensuremath{#1}}
+% \ex{x}      : رقم في مثال توضيحي محسوب باليد (الملحق ب)؛ ليس نتيجة ولا يُستشهد به
+\newcommand{\ex}[1]{\ensuremath{#1}}
+% فاصل ثقة من مفتاحين: \vci{conf.H1} يقرأ conf.H1.lo و conf.H1.hi
+\newcommand{\vci}[1]{\ensuremath{[\rawval{#1.lo},\;\rawval{#1.hi}]}}
+% نسبة مئوية من مفتاح
+\newcommand{\vpct}[1]{\ensuremath{\rawval{#1}\%}}
+\newcommand{\pct}[1]{\ensuremath{#1\%}}
+
+% ---------- أسماء الفرضيات والنماذج ----------
+\newcommand{\Hone}{\mbox{H1}}
+\newcommand{\Htwoa}{\mbox{\RL{H2-أ}}}
+\newcommand{\Htwob}{\mbox{\RL{H2-ب}}}
+\newcommand{\Hthree}{\mbox{H3}}
+\newcommand{\Hfoura}{\mbox{\RL{H4-أ}}}
+\newcommand{\Hfourb}{\mbox{\RL{H4-ب}}}
+\newcommand{\ndcg}{\en{NDCG@10}}
+\newcommand{\hrk}{\en{HR@10}}
+\newcommand{\mde}{\en{MDE80}}
+\newcommand{\grulite}{\en{GRU-lite}}
+\newcommand{\bst}{\en{bootstrap-t}}
+
+% ---------- الإحالات ----------
+% «الفصل الثالث» بدل «الفصل 3»، مع بقاء الرابط
+\newcommand{\ordinalword}[1]{\ifcase#1\or الأول\or الثاني\or الثالث\or الرابع\or الخامس\or
+  السادس\or السابع\or الثامن\or التاسع\or العاشر\else #1\fi}
+\newcommand{\chref}[1]{\hyperref[#1]{الفصل \ordinalword{\getrefnumber{#1}}}}
+\newcommand{\secref}[1]{القسم~\ref{#1}}
+\newcommand{\tabref}[1]{الجدول~\ref{#1}}
+\newcommand{\figref}[1]{الشكل~\ref{#1}}
+\newcommand{\appref}[1]{الملحق~\ref{#1}}
+\newcommand{\eqnref}[1]{المعادلة~\eqref{#1}}
+
+% ---------- جدول مولَّد: يُصغَّر فقط إن تجاوز عرض النص ----------
+\newcommand{\gentable}[1]{\begin{adjustbox}{max width=\linewidth}\input{generated/tables/#1}\end{adjustbox}}
+
+% ---------- مصدر الجدول أو الشكل ----------
+\newcommand{\source}[1]{\par\vspace{2pt}{\footnotesize\emph{المصدر:} #1\par}}
+\newcommand{\tablenote}[1]{\par\vspace{2pt}{\footnotesize #1\par}}
+
+% ---------- اقتباس نص مسجَّل حرفياً ----------
+\newenvironment{registered}
+  {\begin{quote}\small\itshape}
+  {\end{quote}}
+
+% ---------- رياضيات ----------
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\ind}[1]{\mathbb{1}\!\left[#1\right]}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dbar}{\bar{\Delta}}

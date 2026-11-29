@@ -1,0 +1,316 @@
+% الفصل الخامس — الجزء الثاني: التشغيل التأكيدي، الأحكام، التحليلات الثانوية المسجلة، المتانة، الإنصاف
+
+\section{التشغيل التأكيدي}\label{sec:r-conf-run}
+
+شُغّل التصميم المجمَّد على عروض 2014 الثلاثة عشر مرة واحدة، في \code{\rawval{run.date}}، من نسخة الشيفرة \code{\rawval{run.commit}}، وسجل الانحرافات عن الإجراء فارغ. قُفلت مخرجات الطور الأول، وهي \val{run.locked.files} ملفاً بينها جدول الأحكام، ببصمة واحدة تبدأ بـ\code{\rawval{run.lock.sha}}، ويعيد مولّد أرقام هذه الرسالة حسابها قبل كل تجميع. ومخرجات الطور الثاني، وهي الاستئصال والحساسيات والإنصاف، خارج ذلك القفل بالبناء، ومرجع سلامتها الإيداع الذي حُفظت فيه. ويذكر مصدر كل جدول أيّ المرجعين له.
+
+يعرض \tabref{tab:r-folds} العروض. مجموع المقيَّمين في مهمة الموارد الجديدة \val{conf.n.evalA} عبر \val{conf.n.folds} طيّة، وحجم الكتالوج بين \val{conf.cat.min} و\val{conf.cat.max} مورداً. وفي الطيّات ضُبط وزنا الهجين على نافذة التحقق داخل الشبكة المجمَّدة: أخذ الجيران أدنى وزن مسموح، الربع، في \val{conf.hybw.sknn25} طيّة، والنصف في \val{conf.hybw.sknn50}، وثلاثة أرباع في \val{conf.hybw.sknn75}.
+
+\begin{table}[htbp]
+\centering
+\caption{عروض التأكيد الثلاثة عشر: حجم الكتالوج عبر نقاط القطع، والكثافة، والمقيَّمون مجموعين على نقاط القطع الثلاث}\label{tab:r-folds}
+\gentable{conf-folds}
+\source{\code{results/conf2014/folds.csv}؛ مقفل.}
+\end{table}
+
+\section{الأحكام}\label{sec:r-verdicts}
+
+يعرض \tabref{tab:r-verdicts} الأحكام الأربعة كما أخرجتها قاعدة \tabref{tab:m-rule}، ويرسمها \figref{fig:r-forest}. ووراء كل متوسط ثلاثة عشر فرقاً يعرضها \figref{fig:r-perpres}، وقيمها في \appref{app:details}.
+
+\begin{table}[htbp]
+\centering
+\caption{أحكام الفرضيات الأربع على عروض 2014 (التشغيل التأكيدي الوحيد)}\label{tab:r-verdicts}
+\gentable{conf-verdicts}
+\source{\code{results/conf2014/verdicts.csv}؛ مقفل. الفروق في \ndcg{} على مهمة الموارد الجديدة، وفي المساحة تحت منحنى \en{ROC} للفرضية \Hfoura.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[thesis,height=5.4cm,width=0.92\linewidth,
+  xmin=-0.05,xmax=0.118,ymin=0.4,ymax=4.6,
+  ytick={1,2,3,4},yticklabels={\Hfoura,\Hthree,\Htwoa,\Hone},
+  xtick={-0.04,-0.02,0,0.02,0.04,0.06},
+  xlabel={\RL{متوسط الفرق وفاصل الثقة \pct{95}}},
+  grid=none,xmajorgrids]
+\draw[thesisgray] (axis cs:0,0.4) -- (axis cs:0,4.6);
+\draw[thesisorange,dashed] (axis cs:0.02,0.4) -- (axis cs:0.02,4.6);
+\draw[thesisorange,dashed] (axis cs:-0.02,1.6) -- (axis cs:-0.02,2.4);
+\addplot[only marks,mark=*,mark size=2.2pt,thesisblue,
+  error bars/.cd,x dir=both,x explicit,error bar style={thick,thesisblue}]
+  table[x=mean,y=y,x error plus expr=\thisrow{hi}-\thisrow{mean},x error minus expr=\thisrow{mean}-\thisrow{lo}]
+  {generated/figdata/conf-forest.dat};
+\node[anchor=west,font=\footnotesize] at (axis cs:0.071,4) {\RL{غير حاسمة}};
+\node[anchor=west,font=\footnotesize] at (axis cs:0.071,3) {\RL{مؤكَّدة (بهامش)}};
+\node[anchor=west,font=\footnotesize] at (axis cs:0.071,2) {\RL{مدحوضة للتفوق}};
+\node[anchor=west,font=\footnotesize] at (axis cs:0.071,1) {\RL{مدحوضة عملياً}};
+\node[anchor=south,font=\scriptsize,thesisorange] at (axis cs:0.02,4.25) {$\delta$};
+\end{axis}
+\end{tikzpicture}
+\caption{الفرضيات الأربع على عروض 2014: متوسط الفرق وفاصل \bst. الخط الرمادي عند الصفر، والمتقطع عند العتبة $\delta$ (وعند $-\delta$ للفرضية الثنائية الاتجاه)}\label{fig:r-forest}
+\source{\code{results/conf2014/verdicts.csv}؛ مقفل.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[thesis,height=6.2cm,width=0.86\linewidth,
+  xmin=0.4,xmax=4.6,ymin=-0.095,ymax=0.105,
+  xtick={1,2,3,4},xticklabels={\Hone,\Htwoa,\Hthree,\Hfoura},
+  ytick={-0.08,-0.06,-0.04,-0.02,0,0.02,0.04,0.06,0.08,0.10},
+  ylabel={\RL{الفرق في العرض الواحد}},
+  grid=none,ymajorgrids]
+\draw[thesisgray] (axis cs:0.4,0) -- (axis cs:4.6,0);
+\draw[thesisorange,dashed] (axis cs:0.4,0.02) -- (axis cs:4.6,0.02);
+\addplot[only marks,mark=o,mark size=1.9pt,thesisblue] table[x expr=1+0.022*(\thisrow{idx}-7),y=H1] {generated/figdata/conf-perpres.dat};
+\addplot[only marks,mark=o,mark size=1.9pt,thesisblue] table[x expr=2+0.022*(\thisrow{idx}-7),y=H2a] {generated/figdata/conf-perpres.dat};
+\addplot[only marks,mark=o,mark size=1.9pt,thesisblue] table[x expr=3+0.022*(\thisrow{idx}-7),y=H3] {generated/figdata/conf-perpres.dat};
+\addplot[only marks,mark=o,mark size=1.9pt,thesisblue] table[x expr=4+0.022*(\thisrow{idx}-7),y=H4a] {generated/figdata/conf-perpres.dat};
+\addplot[only marks,mark=diamond*,mark size=3.4pt,thesisorange,draw=black,line width=0.3pt] table[x expr=5-\thisrow{y}+0.2,y=mean] {generated/figdata/conf-forest.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{الفروق الثلاثة عشر وراء كل متوسط: دائرة لكل عرض، والمعيَّن إلى يمينها متوسطها. الخط المتقطع عند العتبة}\label{fig:r-perpres}
+\source{\code{results/conf2014/per\_presentation.csv}؛ مقفل.}
+\end{figure}
+
+\subsection{الفرضية الأولى: الهجين والشعبية الآنية}
+
+لم يتفوق الهجين المجمَّد على الشعبية الآنية. متوسط الفرق \val{conf.H1.delta}، وفاصله \vci{conf.H1}، والفرق موجب في \val{conf.H1.npos} عروض من ثلاثة عشر. والحكم \emph{غير حاسمة}: لا يكشف التصميم بقوة \pct{80} أثراً أصغر من \mde{} = \val{mde.H1}.
+
+ووقع الحكم على حدّ القاعدة. الحد الأعلى للفاصل \val{conf.H1.hi}، يزيد على العتبة بـ\val{conf.H1.hi.excess}؛ ولو نقص عنها لكان الحكم «مدحوضة عملياً». والفاصلان البديلان المسجلان للشفافية، المئيني وفاصل $t$، حدّاهما الأعليان دون العتبة (\tabref{tab:r-robust}). والحكم ما أخرجه الإجراء المثبَّت قبل البيانات، فلا يُعاد تصنيفه، ولا يُقرأ قربه من الحد ميلاً إلى أي من الجهتين.
+
+والمتوسط القريب من الصفر لا يعني أن النموذجين يتطابقان في كل عرض. تتراوح الفروق بين \val{conf.H1.pp.min} و\val{conf.H1.pp.max}، وانحرافها المعياري \val{conf.H1.sd}، أكبر من العتبة. في أربعة عروض تقدّم الهجين بأكثر من العتبة، وفي عرض واحد تأخر بضعفيها ونصف. فالذي يقوله الحكم أن الهجين لا يتقدم \emph{في المتوسط عبر العروض}، وهو ساكت عن العرض الواحد.
+
+\subsection{الفرضية الثانية: الإشارة الموزونة}
+
+تقدّم تحليل المصفوفات بالإشارة الموزونة على نسخته الثنائية بـ\val{conf.H2a.delta}، بفاصل \vci{conf.H2a} وفي العروض الثلاثة عشر كلها. قيمة $p$ بعد تصحيح هولم \val{conf.H2a.pholm}، والحد الأدنى للفاصل فوق العتبة نفسها. والحكم \emph{مؤكَّدة}، بهامش.
+
+وللتأكيد نطاق: هو داخل تحليل المصفوفات، على عروض 2014 من OULAD. ولا يمتد إلى النظام، فتحليل المصفوفات ليس في الهجين المجمَّد، وبلغ بإشارته الموزونة \val{conf.sig.WRMF.Wstar.3}، أي أقل من نصف مستوى الشعبية الآنية. الترجيح حسّن نموذجاً ضعيفاً في هذه المهمة ولم يجعله منافساً.
+
+\subsection{الفرضية الثالثة: الشبكة والجيران}
+
+لم تتفوق \grulite{} على الجيران على السلال بالقدر المسجل. متوسط الفرق \val{conf.H3.delta}، وفاصله \vci{conf.H3}، وهو موجب في \val{conf.H3.npos} عروض من ثلاثة عشر. الحد الأعلى للفاصل دون العتبة، فالحكم \emph{مدحوضة للتفوق}: استُبعد أن تتقدم الشبكة بمقدار يبلغ العتبة. ولا يقول الحكم إن الشبكة أسوأ، فالفاصل يشمل الصفر. ولا إنهما متكافئتان، فالفاصل يتجاوز $-\delta$ من جهته الدنيا.
+
+وهو أضعف الأحكام الأربعة سنداً. وراء المتوسط نمط لا يظهر فيه: الفرق \val{conf.H3.cut70} عند القطع الأول، و\val{conf.H3.cut126} عند الثاني، و\val{conf.H3.cut182} عند الثالث. تتقدم الشبكة في أول العرض وتتأخر في آخره، والمتوسط يطمس الاتجاهين. ثم إن الحكم لا يصمد لتغيير وحدة التحليل ولا لتصحيح الفاصل (\secref{sec:r-robust}). وهو مقيّد بتنفيذ بعينه للشبكة، من طبقة واحدة.
+
+\subsection{الفرضية الرابعة: ملامح السلوك وعدّ النقرات}
+
+تقدّم نموذج ملامح السلوك $M_1$ على نموذج مجموع النقرات $M_0$ في المساحة تحت المنحنى بـ\val{conf.H4a.delta}، بفاصل \vci{conf.H4a}، وفي \val{conf.H4a.npos} عرضاً من ثلاثة عشر، وقيمة $p$ بعد هولم \val{conf.H4a.pholm}. الفرق موجب ودالّ، لكنه دون أصغر أثر ذي قيمة عملية سُجّل، والحد الأعلى لفاصله دون العتبة. فالحكم \emph{مدحوضة عملياً}.
+
+والحكم لا يقول إن تحليل السلوك لا يضيف شيئاً إلى عدّ النقرات. يقول إن ما يضيفه، نحو ثمانية من ألف في المساحة تحت المنحنى، أقل من أن يُعتدّ به بالمعيار الذي سُجّل. ودلالة الفرق مشروطة بوحدة التحليل: على المقررات السبعة تصير قيمة $p$ غير المصحَّحة \val{conf.H4a.course.p}.
+
+\section{التحليلات الثانوية المسجلة}\label{sec:r-secondary}
+
+ما في هذا القسم سُجّل قبل التشغيل وحُسب فيه. لا يدخل عائلة هولم، وقيم $p$ فيه غير مصحَّحة، ولا يُبنى عليه حكم.
+
+\subsection{تفكيك الفرضية الأولى}
+
+يقابل الهجين الشعبيةَ الآنية وبينهما فرقان: حساب الشعبية داخل العنقود، وإضافة الجيران. والتفكيك يفصلهما (\tabref{tab:r-decomp}).
+
+\begin{table}[htbp]
+\centering
+\caption{تفكيك فرق الفرضية الأولى إلى مكوّنيه، في التطوير والتأكيد (وصفي)}\label{tab:r-decomp}
+\gentable{conf-decomp}
+\source{\code{results/conf2014/h1\_decomposition.csv}، مقفل؛ و\code{results/dev2013/h1\_decomposition.csv}.}
+\end{table}
+
+انعكس الجزء الأول بين السنتين. في التطوير تقدمت شعبية العنقود على الشعبية الآنية بـ\val{dev.dec.b.delta}، وفي التأكيد تأخرت عنها بـ\val{conf.dec.b.delta}، والفاصلان في الحالين يشملان الصفر. أما الجزء الثاني فثبت: إضافة الجيران إلى شعبية العنقود رفعتها بـ\val{dev.dec.c.delta} في التطوير وبـ\val{conf.dec.c.delta} في التأكيد، بفاصل \vci{conf.dec.c} وفي \val{conf.dec.c.npos} عرضاً من ثلاثة عشر. فالجيران أعادوا في التأكيد ما خسرته القاعدة، وانتهى الهجين عند مستوى الشعبية الآنية.
+
+هذه القراءة تبدّل ما كان يُظن بالهجين. قاعدته، وهي ما قدّمها التطوير على الشعبية الآنية وجعلها أساس التركيبة، لم يتكرر تقدمها. والمكوّن الذي دخل بالأرضية دون أن يُقبل هو الذي أضاف إضافة متسقة. ولو جُمّدت التركيبة بقاعدة القبول وحدها لكانت شعبية العنقود منفردة، وهي عند \val{conf.abl.noSKNN.ndcg} في التأكيد، دون الشعبية الآنية. فترتيب الشعبيتين الذي بُنيت عليه التركيبة لم يتكرر، وكلّف الهجينَ في التأكيد نحو نصف العتبة. والتفسير الأقرب أنه كان فارقاً صغيراً قُدّر على تسع وحدات وعلى عناقيد أكثرها غير مستقر، فلم يكن مما يُعتمد عليه.
+
+واستئصال المكوّنات يقول الشيء نفسه من الجهة المقابلة: يزيد الهجين على الجيران وحدهم بـ\val{conf.abl.noC7.delta}، وعلى شعبية العنقود وحدها بـ\val{conf.abl.noSKNN.delta}. والمكوّنان، وكلٌّ منهما منفرداً دون الشعبية الآنية، يبلغانها معاً.
+
+\subsection{أين يحمل الترجيح أثره}
+
+يعرض \tabref{tab:r-ablation} و\figref{fig:r-ablation} مستويات الإشارة الأربعة في نموذجين وفي السنتين. والنمط واحد فيها كلها. عدد أيام الوصول لا يضيف إلى حدوثه شيئاً يُذكر: \val{conf.sig.WRMF.L1.d.delta} في تحليل المصفوفات، وفرق سالب في التصفية بالعناصر. ثم تأتي الحداثة فتحمل الأثر: \val{conf.sig.WRMF.L2.d.delta} في تحليل المصفوفات وفي العروض كلها، و\val{conf.sig.IKNN.L2.d.delta} في التصفية بالعناصر. والشدة المطبَّعة بالنوع تضيف بعدها قليلاً في الأول وتُنقص في الثاني.
+
+\begin{table}[htbp]
+\centering
+\caption{استئصال الإشارة: \ndcg{} عند كل مستوى من العائلة المتداخلة، والفرق عن الإشارة الثنائية}\label{tab:r-ablation}
+\gentable{conf-ablation}
+\source{\code{results/conf2014/ablation\_signals.csv}، الطور الثاني؛ و\code{results/dev2013/ablation\_signals.csv}. زوج \Htwoa{} نفسه في ملف مقفل.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[thesis,height=6.0cm,width=0.8\linewidth,
+  xmin=-0.3,xmax=4.3,ymin=0.12,ymax=0.38,
+  xtick={0,1,2,3,4},xticklabels={$L_0$,$L_1$,$L_2$,$L_3$,$W^{*}$},
+  ylabel={\ndcg},
+  legend pos=north west,legend cell align=left,legend columns=1]
+\addplot[thesisorange,thick,mark=square*,mark size=1.8pt,restrict x to domain=0:3] table[x=idx,y=iknn14] {generated/figdata/ablation.dat};
+\addlegendentry{\RL{التصفية بالعناصر، 2014}}
+\addplot[thesisorange,dashed,mark=square,mark size=1.8pt,restrict x to domain=0:3] table[x=idx,y=iknn13] {generated/figdata/ablation.dat};
+\addlegendentry{\RL{التصفية بالعناصر، 2013}}
+\addplot[thesisblue,thick,mark=*,mark size=1.8pt,restrict x to domain=0:3] table[x=idx,y=wrmf14] {generated/figdata/ablation.dat};
+\addlegendentry{\RL{تحليل المصفوفات، 2014}}
+\addplot[thesisblue,dashed,mark=o,mark size=1.8pt,restrict x to domain=0:3] table[x=idx,y=wrmf13] {generated/figdata/ablation.dat};
+\addlegendentry{\RL{تحليل المصفوفات، 2013}}
+\addplot[only marks,thesisorange,mark=square*,mark size=1.8pt,restrict x to domain=4:4,forget plot] table[x=idx,y=iknn14] {generated/figdata/ablation.dat};
+\addplot[only marks,thesisorange,mark=square,mark size=1.8pt,restrict x to domain=4:4,forget plot] table[x=idx,y=iknn13] {generated/figdata/ablation.dat};
+\addplot[only marks,thesisblue,mark=*,mark size=1.8pt,restrict x to domain=4:4,forget plot] table[x=idx,y=wrmf14] {generated/figdata/ablation.dat};
+\addplot[only marks,thesisblue,mark=o,mark size=1.8pt,restrict x to domain=4:4,forget plot] table[x=idx,y=wrmf13] {generated/figdata/ablation.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{استئصال الإشارة في نموذجين وسنتين. القفزة بين $L_1$ و$L_2$ هي إدخال الحداثة. و$W^{*}$ أفضل عضو في العائلة الموزونة بضبطه، وليس مستوى خامساً}\label{fig:r-ablation}
+\source{الملفات نفسها في \tabref{tab:r-ablation}.}
+\end{figure}
+
+ويتكرر في السنتين تكراراً يكاد يكون حرفياً: فرق الحداثة عن الثنائية في تحليل المصفوفات \val{dev.sig.WRMF.L2.d.delta} في التطوير و\val{conf.sig.WRMF.L2.d.delta} في التأكيد. فما أُكّد في \Htwoa{} أثر للحداثة في معظمه، وهذه قراءة وصفية للاستئصال وليست حكماً: الفرضية المسجلة تخص العائلة الموزونة كلها، ولم تُسجَّل فرضية للحداثة وحدها.
+
+\subsection{شعبية العنقود ومن قلّ تاريخه}
+
+الفرضية الاستكشافية \Hfourb{} تسأل هل ينفع العنقود المتعلمَ الأقل تاريخاً أكثر من غيره. قورن الهجين بنفسه منزوعاً منه شعبية العنقود، أي بالجيران وحدهم، في الربع الأقل تاريخاً والربع الأكثر. الفرق في الأول \val{conf.h4b.cold.delta} بفاصل \vci{conf.h4b.cold}، وفي الثاني \val{conf.h4b.top.delta} بفاصل \vci{conf.h4b.top}. الاتجاه موجب في الربعين وأكبر في الأول، كما كان في التطوير. لكن الفرق بين الربعين لم يُقدَّر له فاصل ولم يُختبر، والفاصلان متداخلان، فلا يُقال إن الأثر في الأقل تاريخاً أكبر. يُقال إن شعبية العنقود تنفع الجيران في الطرفين.
+
+\subsection{نماذج الخطر}
+
+\begin{table}[htbp]
+\centering
+\caption{نماذج خطر التعثر عند اليوم 56 على عروض 2014: متوسط العروض الثلاثة عشر}\label{tab:r-risk}
+\gentable{conf-risk}
+\source{\code{results/conf2014/h4a\_auc.csv} و\code{secondary.csv}؛ مقفلان. معدلات الخطأ عند العتبة المجمَّدة من 2013.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[thesis,height=6.4cm,width=6.9cm,
+  xmin=0,xmax=1,ymin=0,ymax=1,
+  xlabel={\RL{معدل الإيجاب الكاذب}},ylabel={\RL{معدل الإيجاب الصحيح}},
+  xtick={0,0.2,0.4,0.6,0.8,1},ytick={0,0.2,0.4,0.6,0.8,1},
+  legend pos=south east,legend cell align=left]
+\addplot[thesisgray,dashed,domain=0:1,samples=2,forget plot] {x};
+\addplot[thesisteal,thick] table[x=fpr,y=tpr] {generated/figdata/roc-M2.dat};
+\addlegendentry{$M_2$}
+\addplot[thesisblue,thick] table[x=fpr,y=tpr] {generated/figdata/roc-M1.dat};
+\addlegendentry{$M_1$}
+\addplot[thesisorange,thick,densely dashed] table[x=fpr,y=tpr] {generated/figdata/roc-M0.dat};
+\addlegendentry{$M_0$}
+\end{axis}
+\end{tikzpicture}
+\caption{منحنيات \en{ROC} لنماذج الخطر عند اليوم 56، على تنبؤات عروض 2014 مجتمعة. منحنيا $M_0$ و$M_1$ يكادان ينطبقان}\label{fig:r-roc}
+\source{\code{results/conf2014/figures/fig5\_roc.csv}؛ مقفل.}
+\end{figure}
+
+يكرر \tabref{tab:r-risk} في التأكيد ما ظهر في التطوير، ويرسمه \figref{fig:r-roc}. الفارق الذي يُرى بالعين بين $M_2$ وما قبله: إضافة الملامح الأكاديمية والإدارية ترفع المساحة بـ\val{conf.sec.m2m1.delta} بفاصل \vci{conf.sec.m2m1}. فأقوى ما ينبئ بالتعثر عند الأسبوع الثامن تسليم التقييمات المبكرة ودرجاتها، وهي معلومة يملكها المدرّس من دفتره بلا تحليل سلوك. ومع ذلك تُبنى درجة الخطر المعروضة في اللوحة على $M_1$، لأنه موضوع الفرضية؛ وهذا اختيار يُضعف الأداة عمداً، وتعود إليه المناقشة.
+
+وعند اليوم 28 ينكمش فرق $M_1$ عن $M_0$ إلى \val{conf.sec.m1m0d28.delta} بفاصل يشمل الصفر، وعند اليوم 112 يبلغ \val{conf.sec.m1m0d112.delta}. فإضافة ملامح السلوك تكبر مع تراكم السجل، وهي في أبكر نقطة، حيث يكون التنبؤ أنفع، أقرب إلى العدم. والدقة المتوازنة لـ$M_1$ عند العتبة المجمَّدة \val{conf.risk.M1.balancedaccuracy}، ومعدل السلب الكاذب \val{conf.risk.M1.fnr}: يفوت النموذجَ نحو خُمسي من سيتعثرون.
+
+\subsection{النماذج كلها في السنتين}
+
+\begin{table}[htbp]
+\centering
+\caption{النماذج على مهمة الموارد الجديدة في التطوير والتأكيد: \ndcg{} بمتوسطه وانحرافه عبر العروض، والمقاييس المرافقة على عروض 2014}\label{tab:r-models}
+\gentable{conf-models}
+\source{\code{results/conf2014/baselines.csv} و\code{hybrid.csv} و\code{gru.csv}، مقفلة؛ ومقاييس الهجين المرافقة من \code{results/posthoc/a4\_3\_companion\_metrics.csv} (حُسبت لاحقاً).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[thesis,height=7.4cm,width=0.78\linewidth,
+  xmin=0,xmax=0.62,ymin=-0.6,ymax=12.6,y dir=reverse,
+  ytick={0,...,12},
+  yticklabels={\RL{الشعبية الآنية},\RL{الهجين المجمَّد},\RL{الهجين بالأرضية الاسمية},\RL{الهجين بقاعدة القبول وحدها},\RL{الجيران على السلال},\grulite,\RL{سلسلة ماركوف},\RL{التصفية بالعناصر},\en{WRMF},\en{EASE},\RL{الشعبية الكلية},\RL{التصفية بالمحتوى},\RL{الترتيب العشوائي}},
+  y tick label style={font=\scriptsize},
+  xlabel={\ndcg},
+  legend pos=south east,legend cell align=left,grid=none,xmajorgrids]
+\addplot[only marks,mark=o,mark size=2.2pt,thesisorange] table[x=dev,y=idx] {generated/figdata/models.dat};
+\addlegendentry{2013}
+\addplot[only marks,mark=*,mark size=2.0pt,thesisblue] table[x=conf,y=idx] {generated/figdata/models.dat};
+\addlegendentry{2014}
+\end{axis}
+\end{tikzpicture}
+\caption{مستويات النماذج في السنتين على مهمة الموارد الجديدة}\label{fig:r-models}
+\source{الملفات نفسها في \tabref{tab:r-models}.}
+\end{figure}
+
+ترتيب النماذج في السنتين واحد (\tabref{tab:r-models}، \figref{fig:r-models})، إلا في موضع واحد هو موضوع الفرضية الأولى: الهجين بصيغه الثلاث فوق الشعبية الآنية في 2013، وعندها أو دونها في 2014. وما عدا ذلك ارتفعت المستويات كلها قليلاً في 2014 وبقيت مسافاتها. وهذا الثبات نتيجة في ذاته: ما تعلّمه التطوير عن ترتيب العائلات، وعن الفجوة بين ما يعرف الزمن وما لا يعرفه، صمد على سنة لم تُرَ.
+
+وفي الأعمدة المرافقة ما لا يقوله المقياس الرئيسي. الهجين يساوي الشعبية الآنية في \ndcg{} ويوزّع توصياته على جزء أوسع من الكتالوج: تغطيته \val{conf.A.HYB.cov} مقابل \val{conf.A.RP.cov}. والفرق متوقع من البناء، فقائمة الشعبية الآنية واحدة لكل المتعلمين قبل حذف ما زاره كل منهم. لم تُسجَّل للتغطية فرضية ولا عتبة، فيُذكر الفرق وصفاً.
+
+وفي مهمة «أي وصول» (\appref{app:details}) يتقدم الهجين على الشعبية الآنية قليلاً، وتبلغ الإعادة الشخصية وحدها \val{conf.B.PR.ndcg.3}: من يوصي المتعلم بما زاره كثيراً وحديثاً يصيب في هذه المهمة بلا نموذج. وهذا ما جعلها ثانوية.
+
+\section{المتانة والحساسية}\label{sec:r-robust}
+
+\subsection{وحدة التحليل وطريقة الفاصل}
+
+يضع \tabref{tab:r-robust} و\tabref{tab:r-robust-course} بجوار كل حكم ما يصير إليه لو تغيّر واحد من ثلاثة: طريقة الفاصل، ومستوى ثقته حين يُصحَّح لعائلة الأربع، ووحدة التحليل. والحكم المسجل لا يتغير بشيء من هذا، لكن القارئ يرى به مقدار ما يتبع الحكمُ اختيارات الإجراء.
+
+\begin{table}[htbp]
+\centering
+\caption{الفروق الأربعة بوحدة العرض ($n=13$): الفاصل المسجَّل، وفاصلان بديلان، وفاصل مصحَّح لعائلة الأربع}\label{tab:r-robust}
+\gentable{conf-robust-pres}
+\source{\code{results/conf2014/verdicts.csv} (مقفل) و\code{intervals\_appendix.csv} (الطور الثاني)؛ وفاصل \dsg{98.75\%} من \code{results/posthoc/defense\_stats.json} (لاحق).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{الفروق الأربعة بوحدة المقرر ($n=7$)، وارتباط فرقَي العرضين في المقرر الواحد}\label{tab:r-robust-course}
+\gentable{conf-robust-course}
+\source{\code{results/conf2014/sensitivity\_other.csv} (الطور الثاني)؛ والارتباط من \code{results/posthoc/defense\_stats.json} (لاحق). قيم $p$ غير مصحَّحة.}
+\end{table}
+
+ثلاثة أشياء تُقرأ منه. تأكيد \Htwoa{} يصمد لكل شيء: حدّه الأدنى فوق العتبة بالفاصل المصحَّح، والفرق موجب في المقررات السبعة كلها. وقيمة $p$ على المقررات \val{conf.H2a.course.p}، وهي أصغر قيمة ممكنة لسبع وحدات؛ فالقاعدة المسجلة، بعامل هولم، لا تستطيع أن تؤكد على هذا المستوى أياً كانت البيانات (\secref{sec:m-inference}).
+
+ودحض \Hfoura{} العملي يصمد: الحد الأعلى دون العتبة في الأعمدة كلها. والذي لا يصمد وصف الفرق بأنه دالّ؛ فالفاصل المصحَّح وفاصل المقررات كلاهما يشمل الصفر.
+
+والحكمان الآخران هشّان، كلٌّ من جهة. \Hthree{} «مدحوضة للتفوق» لأن الحد الأعلى لفاصلها المسجل دون العتبة؛ وبالفاصل المصحَّح يصير \val{post.H3.fwer.hi}، وبالمقررات \val{conf.H3.course.hi}، وكلاهما فوقها، فيكون الحكم بهما «غير حاسمة». و\Hone{} «غير حاسمة» لأن حدّها الأعلى فوق العتبة بقليل؛ بالفاصل المئيني ينزل دونها، وبالمقررات يرتفع إلى \val{conf.H1.course.hi}. فأثبت ما في الجدول عن الفرضيتين متوسطان قريبان من الصفر، وحدود عليا لما قد يكون الأثر الحقيقي: نحو \val{conf.H1.course.hi} في أوسع قراءة للأولى.
+
+\subsection{عتبة الأثر العملي}
+
+\begin{table}[htbp]
+\centering
+\caption{الأحكام لو كانت العتبة أصغر أو أكبر (تحليل لاحق؛ الحكم المسجل في العمود الأوسط)}\label{tab:r-delta}
+\gentable{post-delta}
+\source{\code{results/posthoc/a7\_delta\_sensitivity.csv}؛ لاحق.}
+\end{table}
+
+العتبة اصطلاح (\secref{sec:m-inference})، فيُسأل ما يصير إليه كل حكم لو اختيرت غيرها (\tabref{tab:r-delta}). ثلاثة أحكام لا تتبدل بين \dsg{0.015} و\dsg{0.025}. و\Hone{} تنقلب إلى «مدحوضة عملياً» عند أي عتبة تبلغ \val{post.dsens.H1.flip}. فالحد بين الحكمين في هذه الفرضية مسألة خمسة من عشرة آلاف في عتبة اصطُلح عليها. وهذا سبب آخر لقراءتها بفاصلها لا باسم حكمها.
+
+\subsection{تعريف الهدف والبروتوكول}
+
+\begin{table}[htbp]
+\centering
+\caption{حساسية النتائج لتعريف الأنواع المستبعدة: مستويات النموذجين، والفروق الثلاثة مع عدد العروض الموجبة}\label{tab:r-exclusion}
+\gentable{conf-exclusion}
+\source{\code{results/conf2014/sensitivity\_E4.csv} و\code{sensitivity\_none.csv}؛ الطور الثاني.}
+\end{table}
+
+إعادة النوع \code{page} إلى الكتالوج لا تغيّر شيئاً يُذكر (\tabref{tab:r-exclusion})، فالنتائج لا تتبع تصنيف هذا النوع المتنازَع فيه. أما إلغاء الاستبعاد كله فيغيّر الصورة: يتقدم الهجين على الشعبية الآنية بـ\val{conf.sens.none.H1} وفي \val{conf.sens.none.H1.npos} عروض، وتتأخر الشبكة عن الجيران في العروض كلها. حين تبقى صفحات التنقل أهدافاً تصير المهمة غير المهمة: الصفحة الرئيسية «جديدة» على قلّة من المتعلمين، ومن يحسن توقّع نقرات التنقل يربح. ولا يُحتج بهذا الصف للهجين. هو يبيّن كم يتبع الجواب تعريف السؤال، ولماذا لزم أن يثبَّت التعريف قبل النتائج.
+
+\begin{table}[htbp]
+\centering
+\caption{أثر التقييم بعيّنة سالبة: \hrk{} للنماذج الأربعة الأولى بين عشرين عيّنة سالبة وعلى الكتالوج الكامل}\label{tab:r-protocol}
+\gentable{conf-protocol}
+\source{\code{results/conf2014/protocol\_sampled.csv}؛ الطور الثاني.}
+\end{table}
+
+والتقييم بعشرين عيّنة سالبة يرفع معدل الإصابة إلى ما بين \val{conf.samp.min} و\val{conf.samp.max}، ويضغط النماذج الأربعة في نحو نقطتين مئويتين، ويقلب ترتيب الشبكة والجيران: تتقدم عليهم بالعيّنة وتتأخر عنهم على الكتالوج الكامل (\tabref{tab:r-protocol}). فالأرقام القريبة من الواحد التي ترد في أعمال على هذه البيانات (\secref{sec:lit-eval}) يكفي لإنتاجها تغيير البروتوكول على النماذج نفسها.
+
+\subsection{نقطة القطع وتدريب المصنِّف}
+
+الفروق بحسب نقطة القطع لا تكشف في \Hone{} اتجاهاً: \val{conf.H1.cut70} و\val{conf.H1.cut126} و\val{conf.H1.cut182}. وفي \Htwoa{} ثابتة: \val{conf.H2a.cut70} و\val{conf.H2a.cut126} و\val{conf.H2a.cut182}. والتغيّر الوحيد المنتظم في \Hthree، وقد سبق.
+
+وفي المصنِّف، التدريب الكامل بلا حذف الطلاب المشتركين يعطي الفرق \val{conf.sens.fulltrain.delta}، والتدريب القابل للنشر يعطي \val{conf.sens.deploy.delta} بفاصل يلامس الصفر. فحذف الطلاب المشتركين لم يكن ما صنع النتيجة، وما كان ممكناً فعله في حينه يعطي قريباً منها.
+
+\section{الإنصاف الوصفي}\label{sec:r-fair}
+
+\begin{table}[htbp]
+\centering
+\caption{جودة التوصية (\ndcg) بحسب السمات الحساسة على عروض 2014، بفواصل \pct{95} على مستوى المتعلم (وصفي؛ بلا فرضية ولا تصحيح)}\label{tab:r-fairness}
+\gentable{conf-fairness-rec}
+\source{\code{results/conf2014/fairness.csv}؛ الطور الثاني. السمات لا تدخل أي نموذج.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{معدلا خطأ المصنِّف $M_1$ عند العتبة المجمَّدة بحسب السمات الحساسة على عروض 2014 (وصفي)}\label{tab:r-fairness-clf}
+\gentable{conf-fairness-clf}
+\source{\code{results/conf2014/fairness.csv}؛ الطور الثاني.}
+\end{table}
+
+يقارن \tabref{tab:r-fairness} و\tabref{tab:r-fairness-clf} الأداء بين مجموعات السمات التي لم تدخل أي نموذج. في التوصية أوسع الفروق بين الجنسين وبين الفئات العمرية، ويظهر في الهجين والشعبية الآنية معاً، فهو فرق بين المجموعات في قابلية وصولها للتنبؤ، وليس أثراً لنموذج بعينه. والأرجح أن وراءه توزّع المجموعات على المقررات، فالمقررات تتفاوت في مستوى المقياس تفاوتاً أوسع من هذا؛ ولم يُفصل الأثران.
+
+وفي المصنِّف فرق له وزن عملي. معدل السلب الكاذب أعلى عند من تجاوزوا الخامسة والثلاثين: \val{conf.fair.age35.fnr} مقابل \val{conf.fair.age0.fnr} عند الأصغر سناً، والفاصلان لا يتقاطعان. أي أن المصنِّف يفوته من المتعثرين الأكبر سناً أكثر مما يفوته من غيرهم، ومعدل الإيجاب الكاذب عندهم أدنى. ويظهر النمط نفسه بفارق أصغر بين الإناث والذكور. وهذا شكل الخطأ الذي ينتج حين تختلف علاقة النشاط بالنتيجة بين المجموعتين وتُطبَّق عتبة واحدة. وفئة من تجاوزوا الخامسة والخمسين صغيرة، \val{conf.fair.age55.clf.n} متعلماً في المصنِّف، وفواصلها واسعة لا يُستنتج منها شيء. لا يُدّعى سبب لهذه الفروق. والذي يُستخلص للتصميم أن درجة الخطر، لو استُعملت، تحتاج إلى مراجعة عتبتها بحسب المجموعة قبل أي قرار يُبنى عليها.

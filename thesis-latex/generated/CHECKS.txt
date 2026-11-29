@@ -1,0 +1,211 @@
+OK  eda registrations_with_vle: 12234 vs 12234.0
+OK  navigation click share (figure data vs eda_totals): 28.0 vs 28.0
+OK  dev A B3_RecentPop NDCG@10 vs summary.md: 0.541 vs 0.541
+OK  dev A B3_RecentPop HR@10 vs summary.md: 0.872 vs 0.872
+OK  dev A B3_RecentPop P@10 vs summary.md: 0.211 vs 0.211
+OK  dev A B3_RecentPop R@10 vs summary.md: 0.665 vs 0.665
+OK  dev A B3_RecentPop MRR@10 vs summary.md: 0.591 vs 0.591
+OK  dev A B3_RecentPop Coverage@10 vs summary.md: 0.285 vs 0.285
+OK  dev A B3_RecentPop PopBias@10 vs summary.md: 0.67 vs 0.67
+OK  dev A B5_SKNN NDCG@10 vs summary.md: 0.531 vs 0.531
+OK  dev A B5_SKNN HR@10 vs summary.md: 0.875 vs 0.875
+OK  dev A B5_SKNN P@10 vs summary.md: 0.205 vs 0.205
+OK  dev A B5_SKNN R@10 vs summary.md: 0.657 vs 0.657
+OK  dev A B5_SKNN MRR@10 vs summary.md: 0.582 vs 0.582
+OK  dev A B5_SKNN Coverage@10 vs summary.md: 0.48 vs 0.48
+OK  dev A B5_SKNN PopBias@10 vs summary.md: 0.683 vs 0.683
+OK  dev A GRU_lite NDCG@10 vs summary.md: 0.519 vs 0.519
+OK  dev A GRU_lite HR@10 vs summary.md: 0.856 vs 0.856
+OK  dev A GRU_lite P@10 vs summary.md: 0.198 vs 0.198
+OK  dev A GRU_lite R@10 vs summary.md: 0.628 vs 0.628
+OK  dev A GRU_lite MRR@10 vs summary.md: 0.582 vs 0.582
+OK  dev A GRU_lite Coverage@10 vs summary.md: 0.392 vs 0.392
+OK  dev A GRU_lite PopBias@10 vs summary.md: 0.663 vs 0.663
+OK  dev A B6_Markov NDCG@10 vs summary.md: 0.393 vs 0.393
+OK  dev A B6_Markov HR@10 vs summary.md: 0.778 vs 0.778
+OK  dev A B6_Markov P@10 vs summary.md: 0.171 vs 0.171
+OK  dev A B6_Markov R@10 vs summary.md: 0.535 vs 0.535
+OK  dev A B6_Markov MRR@10 vs summary.md: 0.428 vs 0.428
+OK  dev A B6_Markov Coverage@10 vs summary.md: 0.542 vs 0.542
+OK  dev A B6_Markov PopBias@10 vs summary.md: 0.735 vs 0.735
+OK  dev A B4_ItemKNN NDCG@10 vs summary.md: 0.314 vs 0.314
+OK  dev A B4_ItemKNN HR@10 vs summary.md: 0.698 vs 0.698
+OK  dev A B4_ItemKNN P@10 vs summary.md: 0.135 vs 0.135
+OK  dev A B4_ItemKNN R@10 vs summary.md: 0.44 vs 0.44
+OK  dev A B4_ItemKNN MRR@10 vs summary.md: 0.355 vs 0.355
+OK  dev A B4_ItemKNN Coverage@10 vs summary.md: 0.589 vs 0.589
+OK  dev A B4_ItemKNN PopBias@10 vs summary.md: 0.768 vs 0.768
+OK  dev A B7_WRMF NDCG@10 vs summary.md: 0.248 vs 0.248
+OK  dev A B7_WRMF HR@10 vs summary.md: 0.642 vs 0.642
+OK  dev A B7_WRMF P@10 vs summary.md: 0.106 vs 0.106
+OK  dev A B7_WRMF R@10 vs summary.md: 0.371 vs 0.371
+OK  dev A B7_WRMF MRR@10 vs summary.md: 0.278 vs 0.278
+OK  dev A B7_WRMF Coverage@10 vs summary.md: 0.633 vs 0.633
+OK  dev A B7_WRMF PopBias@10 vs summary.md: 0.767 vs 0.767
+OK  dev A B10_EASE NDCG@10 vs summary.md: 0.187 vs 0.187
+OK  dev A B10_EASE HR@10 vs summary.md: 0.581 vs 0.581
+OK  dev A B10_EASE P@10 vs summary.md: 0.083 vs 0.083
+OK  dev A B10_EASE R@10 vs summary.md: 0.325 vs 0.325
+OK  dev A B10_EASE MRR@10 vs summary.md: 0.192 vs 0.192
+OK  dev A B10_EASE Coverage@10 vs summary.md: 0.606 vs 0.606
+OK  dev A B10_EASE PopBias@10 vs summary.md: 0.8 vs 0.8
+OK  dev A B2_Pop NDCG@10 vs summary.md: 0.141 vs 0.141
+OK  dev A B2_Pop HR@10 vs summary.md: 0.461 vs 0.461
+OK  dev A B2_Pop P@10 vs summary.md: 0.068 vs 0.068
+OK  dev A B2_Pop R@10 vs summary.md: 0.249 vs 0.249
+OK  dev A B2_Pop MRR@10 vs summary.md: 0.147 vs 0.147
+OK  dev A B2_Pop Coverage@10 vs summary.md: 0.431 vs 0.431
+OK  dev A B2_Pop PopBias@10 vs summary.md: 0.835 vs 0.835
+OK  dev A B9_CBF NDCG@10 vs summary.md: 0.138 vs 0.138
+OK  dev A B9_CBF HR@10 vs summary.md: 0.431 vs 0.431
+OK  dev A B9_CBF P@10 vs summary.md: 0.073 vs 0.073
+OK  dev A B9_CBF R@10 vs summary.md: 0.217 vs 0.217
+OK  dev A B9_CBF MRR@10 vs summary.md: 0.154 vs 0.154
+OK  dev A B9_CBF Coverage@10 vs summary.md: 0.691 vs 0.691
+OK  dev A B9_CBF PopBias@10 vs summary.md: 0.539 vs 0.539
+OK  dev A B1_Random NDCG@10 vs summary.md: 0.052 vs 0.052
+OK  dev A B1_Random HR@10 vs summary.md: 0.228 vs 0.228
+OK  dev A B1_Random P@10 vs summary.md: 0.028 vs 0.028
+OK  dev A B1_Random R@10 vs summary.md: 0.08 vs 0.08
+OK  dev A B1_Random MRR@10 vs summary.md: 0.074 vs 0.074
+OK  dev A B1_Random Coverage@10 vs summary.md: 0.976 vs 0.976
+OK  dev A B1_Random PopBias@10 vs summary.md: 0.401 vs 0.401
+OK  dev B B5_SKNN NDCG@10 vs summary.md: 0.569 vs 0.569
+OK  dev B B5_SKNN HR@10 vs summary.md: 0.938 vs 0.938
+OK  dev B B5_SKNN P@10 vs summary.md: 0.31 vs 0.31
+OK  dev B B5_SKNN R@10 vs summary.md: 0.584 vs 0.584
+OK  dev B B5_SKNN MRR@10 vs summary.md: 0.728 vs 0.728
+OK  dev B B5_SKNN Coverage@10 vs summary.md: 0.242 vs 0.242
+OK  dev B B5_SKNN PopBias@10 vs summary.md: 0.839 vs 0.839
+OK  dev B B3_RecentPop NDCG@10 vs summary.md: 0.565 vs 0.565
+OK  dev B B3_RecentPop HR@10 vs summary.md: 0.956 vs 0.956
+OK  dev B B3_RecentPop P@10 vs summary.md: 0.32 vs 0.32
+OK  dev B B3_RecentPop R@10 vs summary.md: 0.607 vs 0.607
+OK  dev B B3_RecentPop MRR@10 vs summary.md: 0.692 vs 0.692
+OK  dev B B3_RecentPop Coverage@10 vs summary.md: 0.058 vs 0.058
+OK  dev B B3_RecentPop PopBias@10 vs summary.md: 0.82 vs 0.82
+OK  dev B B6_Markov NDCG@10 vs summary.md: 0.488 vs 0.488
+OK  dev B B6_Markov HR@10 vs summary.md: 0.885 vs 0.885
+OK  dev B B6_Markov P@10 vs summary.md: 0.266 vs 0.266
+OK  dev B B6_Markov R@10 vs summary.md: 0.482 vs 0.482
+OK  dev B B6_Markov MRR@10 vs summary.md: 0.689 vs 0.689
+OK  dev B B6_Markov Coverage@10 vs summary.md: 0.267 vs 0.267
+OK  dev B B6_Markov PopBias@10 vs summary.md: 0.886 vs 0.886
+OK  dev B B8_PersonalRepeat NDCG@10 vs summary.md: 0.474 vs 0.474
+OK  dev B B8_PersonalRepeat HR@10 vs summary.md: 0.861 vs 0.861
+OK  dev B B8_PersonalRepeat P@10 vs summary.md: 0.248 vs 0.248
+OK  dev B B8_PersonalRepeat R@10 vs summary.md: 0.443 vs 0.443
+OK  dev B B8_PersonalRepeat MRR@10 vs summary.md: 0.688 vs 0.688
+OK  dev B B8_PersonalRepeat Coverage@10 vs summary.md: 0.728 vs 0.728
+OK  dev B B8_PersonalRepeat PopBias@10 vs summary.md: 0.839 vs 0.839
+OK  dev B GRU_lite NDCG@10 vs summary.md: 0.398 vs 0.398
+OK  dev B GRU_lite HR@10 vs summary.md: 0.847 vs 0.847
+OK  dev B GRU_lite P@10 vs summary.md: 0.235 vs 0.235
+OK  dev B GRU_lite R@10 vs summary.md: 0.41 vs 0.41
+OK  dev B GRU_lite MRR@10 vs summary.md: 0.562 vs 0.562
+OK  dev B GRU_lite Coverage@10 vs summary.md: 0.255 vs 0.255
+OK  dev B GRU_lite PopBias@10 vs summary.md: 0.754 vs 0.754
+OK  dev B B7_WRMF NDCG@10 vs summary.md: 0.29 vs 0.29
+OK  dev B B7_WRMF HR@10 vs summary.md: 0.778 vs 0.778
+OK  dev B B7_WRMF P@10 vs summary.md: 0.17 vs 0.17
+OK  dev B B7_WRMF R@10 vs summary.md: 0.336 vs 0.336
+OK  dev B B7_WRMF MRR@10 vs summary.md: 0.399 vs 0.399
+OK  dev B B7_WRMF Coverage@10 vs summary.md: 0.381 vs 0.381
+OK  dev B B7_WRMF PopBias@10 vs summary.md: 0.915 vs 0.915
+OK  dev B B4_ItemKNN NDCG@10 vs summary.md: 0.203 vs 0.203
+OK  dev B B4_ItemKNN HR@10 vs summary.md: 0.655 vs 0.655
+OK  dev B B4_ItemKNN P@10 vs summary.md: 0.131 vs 0.131
+OK  dev B B4_ItemKNN R@10 vs summary.md: 0.239 vs 0.239
+OK  dev B B4_ItemKNN MRR@10 vs summary.md: 0.299 vs 0.299
+OK  dev B B4_ItemKNN Coverage@10 vs summary.md: 0.288 vs 0.288
+OK  dev B B4_ItemKNN PopBias@10 vs summary.md: 0.906 vs 0.906
+OK  dev B B9_CBF NDCG@10 vs summary.md: 0.188 vs 0.188
+OK  dev B B9_CBF HR@10 vs summary.md: 0.592 vs 0.592
+OK  dev B B9_CBF P@10 vs summary.md: 0.107 vs 0.107
+OK  dev B B9_CBF R@10 vs summary.md: 0.21 vs 0.21
+OK  dev B B9_CBF MRR@10 vs summary.md: 0.305 vs 0.305
+OK  dev B B9_CBF Coverage@10 vs summary.md: 0.441 vs 0.441
+OK  dev B B9_CBF PopBias@10 vs summary.md: 0.74 vs 0.74
+OK  dev B B2_Pop NDCG@10 vs summary.md: 0.186 vs 0.186
+OK  dev B B2_Pop HR@10 vs summary.md: 0.678 vs 0.678
+OK  dev B B2_Pop P@10 vs summary.md: 0.109 vs 0.109
+OK  dev B B2_Pop R@10 vs summary.md: 0.211 vs 0.211
+OK  dev B B2_Pop MRR@10 vs summary.md: 0.311 vs 0.311
+OK  dev B B2_Pop Coverage@10 vs summary.md: 0.058 vs 0.058
+OK  dev B B2_Pop PopBias@10 vs summary.md: 0.974 vs 0.974
+OK  dev B B10_EASE NDCG@10 vs summary.md: 0.186 vs 0.186
+OK  dev B B10_EASE HR@10 vs summary.md: 0.658 vs 0.658
+OK  dev B B10_EASE P@10 vs summary.md: 0.111 vs 0.111
+OK  dev B B10_EASE R@10 vs summary.md: 0.222 vs 0.222
+OK  dev B B10_EASE MRR@10 vs summary.md: 0.295 vs 0.295
+OK  dev B B10_EASE Coverage@10 vs summary.md: 0.309 vs 0.309
+OK  dev B B10_EASE PopBias@10 vs summary.md: 0.939 vs 0.939
+OK  dev B B1_Random NDCG@10 vs summary.md: 0.049 vs 0.049
+OK  dev B B1_Random HR@10 vs summary.md: 0.28 vs 0.28
+OK  dev B B1_Random P@10 vs summary.md: 0.036 vs 0.036
+OK  dev B B1_Random R@10 vs summary.md: 0.057 vs 0.057
+OK  dev B B1_Random MRR@10 vs summary.md: 0.093 vs 0.093
+OK  dev B B1_Random Coverage@10 vs summary.md: 1.0 vs 1.0
+OK  dev B B1_Random PopBias@10 vs summary.md: 0.5 vs 0.5
+OK  dev ablation B7_WRMF L0: 0.1942 vs 0.1942
+OK  dev ablation B7_WRMF L1: 0.1945 vs 0.1945
+OK  dev ablation diff B7_WRMF L1: 0.0003 vs 0.0003
+OK  dev ablation B7_WRMF L2: 0.2351 vs 0.2351
+OK  dev ablation diff B7_WRMF L2: 0.0409 vs 0.0409
+OK  dev ablation B7_WRMF L3: 0.2467 vs 0.2467
+OK  dev ablation diff B7_WRMF L3: 0.0525 vs 0.0525
+OK  dev ablation B7_WRMF Wstar: 0.2436 vs 0.2436
+OK  dev ablation diff B7_WRMF Wstar: 0.0494 vs 0.0494
+OK  dev ablation B4_ItemKNN L0: 0.1686 vs 0.1686
+OK  dev ablation B4_ItemKNN L1: 0.1617 vs 0.1617
+OK  dev ablation diff B4_ItemKNN L1: -0.0069 vs -0.0069
+OK  dev ablation B4_ItemKNN L2: 0.3081 vs 0.3081
+OK  dev ablation diff B4_ItemKNN L2: 0.1395 vs 0.1395
+OK  dev ablation B4_ItemKNN L3: 0.2845 vs 0.2845
+OK  dev ablation diff B4_ItemKNN L3: 0.1159 vs 0.1159
+OK  dev ablation B4_ItemKNN Wstar: 0.3155 vs 0.3155
+OK  dev ablation diff B4_ItemKNN Wstar: 0.147 vs 0.147
+OK  dev HYB ndcg: 0.5608710427965196 vs 0.5609
+OK  per_presentation mean H1: -0.000569538461538461 vs -0.000569
+OK  per_presentation mean H2-a: 0.049683384615384615 vs 0.049683
+OK  per_presentation mean H3: -0.010040615384615387 vs -0.010041
+OK  per_presentation mean H4-a: 0.008260692307692307 vs 0.008261
+OK  H2-a = WRMF Wstar - L0: 0.0497 vs 0.049683
+OK  conf A B3_RecentPop NDCG@10 vs summary.md: 0.5698 vs 0.5698
+OK  conf A HYB* NDCG@10 vs summary.md: 0.5692 vs 0.5692
+OK  conf A HYB_nominal_floor NDCG@10 vs summary.md: 0.5685 vs 0.5685
+OK  conf A HYB_accept_only NDCG@10 vs summary.md: 0.5595 vs 0.5595
+OK  conf A B5_SKNN NDCG@10 vs summary.md: 0.5405 vs 0.5405
+OK  conf A GRU_lite NDCG@10 vs summary.md: 0.5305 vs 0.5305
+OK  conf A B6_Markov NDCG@10 vs summary.md: 0.4149 vs 0.4149
+OK  conf A B4_ItemKNN NDCG@10 vs summary.md: 0.3472 vs 0.3472
+OK  conf A B7_WRMF NDCG@10 vs summary.md: 0.2708 vs 0.2708
+OK  conf A B10_EASE NDCG@10 vs summary.md: 0.2072 vs 0.2072
+OK  conf A B2_Pop NDCG@10 vs summary.md: 0.1606 vs 0.1606
+OK  conf A B9_CBF NDCG@10 vs summary.md: 0.1397 vs 0.1397
+OK  conf A B1_Random NDCG@10 vs summary.md: 0.0608 vs 0.0608
+OK  conf B B3_RecentPop NDCG@10 vs summary.md: 0.5518 vs 0.5518
+OK  conf B HYB* NDCG@10 vs summary.md: 0.5687 vs 0.5687
+OK  conf B HYB_accept_only NDCG@10 vs summary.md: 0.5578 vs 0.5578
+OK  conf B B5_SKNN NDCG@10 vs summary.md: 0.5379 vs 0.5379
+OK  conf B GRU_lite NDCG@10 vs summary.md: 0.4243 vs 0.4243
+OK  conf B B8_PersonalRepeat NDCG@10 vs summary.md: 0.4401 vs 0.4401
+OK  conf B B6_Markov NDCG@10 vs summary.md: 0.4636 vs 0.4636
+OK  conf B B4_ItemKNN NDCG@10 vs summary.md: 0.189 vs 0.189
+OK  conf B B7_WRMF NDCG@10 vs summary.md: 0.2731 vs 0.2731
+OK  conf B B10_EASE NDCG@10 vs summary.md: 0.1586 vs 0.1586
+OK  conf B B2_Pop NDCG@10 vs summary.md: 0.1442 vs 0.1442
+OK  conf B B9_CBF NDCG@10 vs summary.md: 0.1822 vs 0.1822
+OK  conf B B1_Random NDCG@10 vs summary.md: 0.0567 vs 0.0567
+OK  posthoc RP 2014 level vs locked: 0.5698159230769231 vs 0.5698
+OK  posthoc SKNN 2014 level vs locked: 0.5405200769230769 vs 0.5405
+OK  posthoc GRU 2014 level vs locked: 0.5304795384615384 vs 0.5305
+OK  posthoc HYB 2014 level vs locked: 0.5692463846153847 vs 0.5692
+OK  posthoc C7 2014 = accept-only hybrid: 0.5595268461538463 vs 0.5595
+OK  post-hoc HYB* 2014 NDCG vs locked: 0.569246 vs 0.5692
+OK  course persistence: 2013 mean reproduces dev.H1.delta: 0.019633333333333353 vs 0.0196
+OK  course persistence: 2014 course mean reproduces conf.H1.course.delta: 0.0016101428571428566 vs 0.0016
+OK  course-level p H1: 0.9062 vs 0.9062
+OK  course-level p H2-a: 0.0156 vs 0.0156
+OK  course-level p H3: 0.5781 vs 0.5781
+OK  course-level p H4-a: 0.0781 vs 0.0781

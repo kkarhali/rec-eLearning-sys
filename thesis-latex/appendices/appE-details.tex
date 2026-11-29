@@ -1,0 +1,62 @@
+\chapter{تفاصيل التشغيل التأكيدي والتحليلات اللاحقة}\label{app:details}
+
+يجمع هذا الملحق ما أحال إليه \chref{ch:results} من جداول، وسجلَّ قراءات بيانات 2014، وطريقة إعادة إنتاج أرقام هذه النسخة. ويذكر مصدر كل جدول صنفه كما في المتن: مقفل، أو من الطور الثاني، أو لاحق.
+
+\section{الفروق لكل عرض}
+
+\begin{table}[htbp]
+\centering
+\caption{الفرق $\Delta_p$ لكل عرض من عروض التأكيد في الفرضيات الأربع}\label{tab:app-perpres}
+\gentable{conf-perpres}
+\source{\code{results/conf2014/per\_presentation.csv}؛ مقفل. الفروق في \ndcg{} للثلاث الأولى، وفي المساحة تحت منحنى \en{ROC} للرابعة.}
+\end{table}
+
+\section{مهمة «أي وصول»}
+
+\begin{table}[htbp]
+\centering
+\caption{النماذج على المهمة الثانوية في عروض التأكيد: الأهداف كل ما يصل إليه المتعلم، والإعادات منها}\label{tab:app-models-b}
+\gentable{conf-models-B}
+\source{\code{results/conf2014/baselines.csv} و\code{hybrid.csv} و\code{gru.csv}؛ مقفلة.}
+\end{table}
+
+في هذه المهمة تدخل الإعادة الشخصية، وهي لا تعرف من غير المتعلم شيئاً، وتبلغ \val{conf.B.PR.ndcg.3}. وتغطية الشعبية الآنية فيها ضئيلة، لأن قائمتها واحدة للمتعلمين جميعاً حين لا يُحذف منها ما زاره كل منهم.
+
+\section{مقارنات نماذج الخطر الثانوية}
+
+\begin{table}[htbp]
+\centering
+\caption{المقارنات الثانوية المسجلة بين نماذج الخطر على عروض التأكيد}\label{tab:app-risk-sec}
+\gentable{conf-risk-secondary}
+\source{\code{results/conf2014/secondary.csv}؛ مقفل.}
+\end{table}
+
+\section{تغطية طرائق الفاصل}
+
+\begin{table}[htbp]
+\centering
+\caption{نسبة تغطية فاصل \pct{95} بالمحاكاة عند ثلاث عشرة وحدة، بحسب توزيع الفروق وطريقة الفاصل (لاحق)}\label{tab:app-coverage}
+\gentable{post-coverage}
+\source{\code{results/posthoc/defense\_stats.json}؛ لاحق.}
+\end{table}
+
+الطريقة المسجلة أقرب الثلاث إلى التغطية الاسمية في التوزيعين الملتويين، والفاصل المئيني أبعدها في كل حال. وفي التوزيع الملوَّث بقيم متطرفة يتقدم عليها فاصل $t$. فترجيح الطريقة المسجلة يسنده أكثر ما جُرّب وليس كله.
+
+\section{سجل قراءات بيانات 2014}\label{app:access-log}
+
+كل قراءة لملف من عروض 2014 تُلحق سطراً بسجل وصول محفوظ مع الشيفرة. يحمل السجل \val{log.n} سطراً بين \code{\rawval{log.first}} و\code{\rawval{log.last}}. منها \val{log.ids} سطراً لقراءات معرّفات الطلاب المحدودة، بين محاولة وإتمام، وهي ثلاثة أعمدة بلا سلوك ولا نتيجة (\secref{sec:m-learners}). وسطر واحد للقراءة الكاملة في التشغيل التأكيدي. و\val{log.posthoc} أسطر لقراءات التحليلات اللاحقة بعد القفل. والسجل ملف في المستودع نفسه، فهو شاهد داخلي، وحدّه ما ذُكر في \secref{sec:m-inference}.
+
+\section{إعادة إنتاج أرقام هذه النسخة}
+
+لا رقم في متن هذه النسخة مكتوب باليد. يقرأ مولّدٌ ملفات النتائج ويكتب القيم والجداول وبيانات الأشكال في مجلد واحد، ويتحقق قبل ذلك من ثلاثة أشياء: أن بصمات الملفات المقفلة الـ\val{run.locked.files} تطابق ملف القفل؛ وأن القيم المشتقة من أكثر من ملف متطابقة؛ وأن كل مفتاح يستعمله النص معرَّف. ثم يُجمَّع النص. والأوامر الثلاثة، من جذر المستودع:
+
+\begin{flushleft}
+\begin{english}
+\ttfamily\small
+python3 scripts/thesis/latex/gen\_values.py --check\\
+python3 scripts/thesis/latex/lint\_numbers.py\\
+cd thesis-latex \&\& latexmk main.tex
+\end{english}
+\end{flushleft}
+
+ويميّز النص بين أربعة مصادر للأرقام بأربعة أوامر: رقم من ملفات النتائج، ورقم منقول عن مرجع يجاور استشهاده، وثابت تصميم مسجَّل، ورقم توضيحي في أمثلة \appref{app:examples}. والفاحص في الأمر الثاني يرفض أي عدد عشري في المتن خارج هذه الأوامر.
