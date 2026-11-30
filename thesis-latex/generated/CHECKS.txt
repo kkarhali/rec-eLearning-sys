@@ -205,6 +205,10 @@ OK  posthoc C7 2014 = accept-only hybrid: 0.5595268461538463 vs 0.5595
 OK  post-hoc HYB* 2014 NDCG vs locked: 0.569246 vs 0.5692
 OK  course persistence: 2013 mean reproduces dev.H1.delta: 0.019633333333333353 vs 0.0196
 OK  course persistence: 2014 course mean reproduces conf.H1.course.delta: 0.0016101428571428566 vs 0.0016
+OK  stats.compare reproduces the locked H1 delta: -0.000569538461538461 vs -0.0006
+OK  stats.compare reproduces the locked H1 lo: -0.016584009033097136 vs -0.0166
+OK  stats.compare reproduces the locked H1 hi: 0.020384684947557696 vs 0.0204
+OK  no-exclusion H1 mean equals the sensitivity table: 0.013031974358974399 vs 0.013
 OK  course-level p H1: 0.9062 vs 0.9062
 OK  course-level p H2-a: 0.0156 vs 0.0156
 OK  course-level p H3: 0.5781 vs 0.5781

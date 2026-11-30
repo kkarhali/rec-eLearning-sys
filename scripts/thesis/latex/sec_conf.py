@@ -322,22 +322,25 @@ def models_table(conf, dev_lev, post_comp):
             "results/conf2014/baselines.csv, gru.csv, hybrid.csv (locked)")
 
 
-def sensitivity(pp):
-    def hyp_deltas(df):
-        df = df[((df.slice == "all") | df.slice.isna()) & (df.task == "A")].copy()
-        df["seed"] = df["seed"].fillna(0)
+def hyp_deltas(df):
+    """Per-presentation differences of the three recommendation hypotheses from a sensitivity file."""
+    df = df[((df.slice == "all") | df.slice.isna()) & (df.task == "A")].copy()
+    df["seed"] = df["seed"].fillna(0)
 
-        def per(model, source=None, variant=None):
-            d = df[df.model == model]
-            if source is not None:
-                d = d[d.source == source]
-            if variant is not None:
-                d = d[d.variant == variant]
-            return agg(d, "NDCG@10").set_index("presentation")["NDCG@10"]
-        out = {"H1": per("HYB*", "hybrid") - per("B3_RecentPop", "baselines"),
-               "H2-a": per("B7_WRMF", "h2a_pair", "Wstar") - per("B7_WRMF", "h2a_pair", "L0"),
-               "H3": per("GRU_lite", "gru") - per("B5_SKNN", "baselines")}
-        return out, {"RP": per("B3_RecentPop", "baselines").mean(), "HYB": per("HYB*", "hybrid").mean()}
+    def per(model, source=None, variant=None):
+        d = df[df.model == model]
+        if source is not None:
+            d = d[d.source == source]
+        if variant is not None:
+            d = d[d.variant == variant]
+        return agg(d, "NDCG@10").set_index("presentation")["NDCG@10"]
+    out = {"H1": per("HYB*", "hybrid") - per("B3_RecentPop", "baselines"),
+           "H2-a": per("B7_WRMF", "h2a_pair", "Wstar") - per("B7_WRMF", "h2a_pair", "L0"),
+           "H3": per("GRU_lite", "gru") - per("B5_SKNN", "baselines")}
+    return out, {"RP": per("B3_RecentPop", "baselines").mean(), "HYB": per("HYB*", "hybrid").mean()}
+
+
+def sensitivity(pp):
     src = "results/conf2014/sensitivity_E4.csv, sensitivity_none.csv (phase 2)"
     main = {h: pp.set_index("presentation")[h] for h in ["H1", "H2-a", "H3"]}
     cell = lambda s: m(f"{fnum(s.mean(), 4, True)}\\;({int((s > 0).sum())}/{len(s)})")

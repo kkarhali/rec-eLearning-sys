@@ -155,6 +155,7 @@ def main():
               [["النموذج", r"\hrk{} بين عشرين عيّنة سالبة", r"\hrk{} على الكتالوج الكامل", "الرتبة بالعيّنات"]], rows,
               "results/conf2014/protocol_sampled.csv (phase 2), baselines.csv, gru.csv (locked); "
               "results/posthoc/a4_3_companion_metrics.csv for the hybrid's full-catalogue value")
+    sec_post.noexclusion(pp)
     sec_post.inference()
     sec_post.system()
     files, stale = write_all(check_only)

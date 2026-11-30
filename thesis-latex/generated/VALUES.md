@@ -1530,6 +1530,12 @@
 | `log.ids` | `40` | results/access_log.jsonl |
 | `log.first` | `2026-10-24` | results/access_log.jsonl |
 | `log.last` | `2026-10-28` | results/access_log.jsonl |
+| `post.none.H1.delta` | `+0.0130` | results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected |
+| `post.none.H1.lo` | `+0.0016` | results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected |
+| `post.none.H1.hi` | `+0.0230` | results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected |
+| `post.none.H1.p` | `0.0237` | results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected |
+| `post.none.H1.npos` | `8` | results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected |
+| `post.none.H1.n` | `13` | results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected |
 | `post.H1.icc` | `0.66` | results/posthoc/defense_stats.json |
 | `post.H1.fwer.lo` | `-0.0214` | results/posthoc/defense_stats.json |
 | `post.H1.fwer.hi` | `+0.0350` | results/posthoc/defense_stats.json |
@@ -1597,7 +1603,16 @@
 | `post.dsens.H4a.d20` | `refuted` | results/posthoc/a7_delta_sensitivity.csv |
 | `post.dsens.H4a.d25` | `refuted` | results/posthoc/a7_delta_sensitivity.csv |
 | `post.dsens.H1.flip` | `0.0205` | results/posthoc/a7_delta_scan.csv |
-| `post.np` | `42` | count of post-hoc uncorrected p-values exported by this generator |
+| `post.dsens.H4a.conf.to` | `0.0080` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.H4a.inc.from` | `0.0085` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.H4a.inc.to` | `0.0140` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.H4a.ref.from` | `0.0145` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.H3.inc.to` | `0.0120` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.H3.ref.from` | `0.0125` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.H2a.conf.to` | `0.0495` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.scan.from` | `0.005` | results/posthoc/a7_delta_scan.csv |
+| `post.dsens.scan.to` | `0.05` | results/posthoc/a7_delta_scan.csv |
+| `post.np` | `43` | count of post-hoc uncorrected p-values exported by this generator |
 | `sys.cold.rec.first` | `15.3` | results/serving_bench/cold.json, warm.json, precomputed.json |
 | `sys.warm.rec.median` | `9.9` | results/serving_bench/cold.json, warm.json, precomputed.json |
 | `sys.warm.median.min` | `1.2` | results/serving_bench/cold.json, warm.json, precomputed.json |

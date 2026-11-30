@@ -295,6 +295,34 @@ def access_log():
     put("log.last", max(r["time"] for r in rows)[:10], src)
 
 
+def noexclusion(pp):
+    """Bootstrap-t interval and sign-flip p of the H1 difference in the 'no exclusion' sensitivity (D-155).
+
+    Computed here, for the LaTeX edition, from the phase-2 file results/conf2014/sensitivity_none.csv with the
+    frozen functions of src/ml/stats.py (B = 10,000, seed 0): no raw data is read and no model is run. The same
+    call must first reproduce the locked H1 interval from per_presentation.csv.
+    """
+    import sys
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from src.ml import stats as S
+    import sec_conf
+    order = sorted(pp.presentation)
+    locked = S.compare(pp.set_index("presentation").loc[order, "H1"].values)
+    for k, tag in (("mean", "delta"), ("ci_lo", "lo"), ("ci_hi", "hi")):
+        check(f"stats.compare reproduces the locked H1 {tag}", locked[k],
+              float(VALS[f"conf.H1.{tag}"][0].replace("{", "").replace("}", "")), tol=5e-5)
+    d, _ = sec_conf.hyp_deltas(pd.read_csv(os.path.join(CONF, "sensitivity_none.csv")))
+    x = d["H1"].loc[order]
+    r = S.compare(x.values)
+    src = ("results/conf2014/sensitivity_none.csv (phase 2); interval and p computed by this generator with "
+           "src/ml/stats.py, post-hoc for the LaTeX edition (D-155), p uncorrected")
+    put_est("post.none.H1", src, r["mean"], r["ci_lo"], r["ci_hi"], r["p"], int((x > 0).sum()), len(x))
+    check("no-exclusion H1 mean equals the sensitivity table", r["mean"],
+          float(VALS["conf.sens.none.H1"][0].replace("{", "").replace("}", "")), tol=5e-5)
+    NP["n"] += 1
+
+
 def inference():
     src = "results/posthoc/defense_stats.json"
     d = json.load(open(os.path.join(POST, "defense_stats.json")))
@@ -366,6 +394,22 @@ def inference():
     scan = pd.read_csv(os.path.join(POST, "a7_delta_scan.csv"))
     h1 = scan[(scan.hypothesis == "H1") & (scan.verdict == "refuted")].iloc[0]
     put("post.dsens.H1.flip", fnum(h1.delta_from, 4), "results/posthoc/a7_delta_scan.csv")
+    # change points of the other verdicts on the same scan (grid step 0.0005), decision D-155
+    sc = "results/posthoc/a7_delta_scan.csv"
+
+    def seg(h, v):
+        d = scan[(scan.hypothesis == h) & (scan.verdict == v)]
+        assert len(d) == 1, (h, v, len(d))
+        return d.iloc[0]
+    put("post.dsens.H4a.conf.to", fnum(seg("H4-a", "confirmed").delta_to, 4), sc)
+    put("post.dsens.H4a.inc.from", fnum(seg("H4-a", "inconclusive").delta_from, 4), sc)
+    put("post.dsens.H4a.inc.to", fnum(seg("H4-a", "inconclusive").delta_to, 4), sc)
+    put("post.dsens.H4a.ref.from", fnum(seg("H4-a", "refuted").delta_from, 4), sc)
+    put("post.dsens.H3.inc.to", fnum(seg("H3", "inconclusive").delta_to, 4), sc)
+    put("post.dsens.H3.ref.from", fnum(seg("H3", "refuted").delta_from, 4), sc)
+    put("post.dsens.H2a.conf.to", fnum(seg("H2-a", "confirmed").delta_to, 4), sc)
+    put("post.dsens.scan.from", fnum(scan.delta_from.min(), 3), sc)
+    put("post.dsens.scan.to", fnum(scan.delta_to.max(), 2), sc)
     put("post.np", str(NP["n"]), "count of post-hoc uncorrected p-values exported by this generator")
 
 
