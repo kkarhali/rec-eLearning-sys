@@ -5,7 +5,8 @@
 
 % ---------- اتجاه الأرقام المركّبة ----------
 % الأرقام المركّبة (3-5-2) والعشرية تُكتب من اليسار إلى اليمين داخل النص العربي.
-\DeclareRobustCommand{\lrnum}[1]{\LR{#1}}
+% \mbox و\textenglish لازمان: \LR وحده لا يثبّت ترتيب «2022–2026» ولا «3-5-2» في bidi
+\DeclareRobustCommand{\lrnum}[1]{\LR{\mbox{\textenglish{#1}}}}
 \pdfstringdefDisableCommands{\def\lrnum#1{#1}\def\LR#1{#1}\def\RL#1{#1}%
   \def\en#1{#1}\def\code#1{#1}}
 
@@ -90,9 +91,9 @@
 % نص لاتيني متعدد الكلمات داخل الفقرة العربية
 \newcommand{\en}[1]{\textenglish{#1}}
 % اسم ملف أو معرّف برمجي
-\newcommand{\code}[1]{\LR{\texttt{#1}}}
+\newcommand{\code}[1]{\LR{\textenglish{\texttt{#1}}}}
 % رمز عرض مقرر مثل FFF\_2013J
-\newcommand{\pres}[1]{\LR{\texttt{\small #1}}}
+\newcommand{\pres}[1]{\LR{\textenglish{\texttt{\small #1}}}}
 
 % ---------- مصدر كل رقم ----------
 % \val{key}   : رقم ناتج من results/ (يولّده scripts/thesis/latex/gen_values.py)

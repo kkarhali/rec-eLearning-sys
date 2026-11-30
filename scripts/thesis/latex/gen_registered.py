@@ -73,6 +73,8 @@ def tex_inline(s):
     for a, b in [("H2-أ", r"\Htwoa{}"), ("H2-ب", r"\Htwob{}"), ("H4-أ", r"\Hfoura{}"), ("H4-ب", r"\Hfourb{}"),
                  ("NDCG@10", r"\ndcg{}"), ("GRU-lite", r"\grulite{}"), ("MDE80", r"\mde{}"), ("GRU4Rec", r"\en{GRU4Rec}")]:
         s = s.replace(a, b)
+    # «MDE80 = x» as one left-to-right unit, else bidi prints «x = MDE80»
+    s = re.sub(r"\\mde\{\} = (\$[^$]+\$|x)", lambda m: r"\LR{\en{MDE80} $= " + m.group(1).strip("$") + "$}", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = s.replace("@@PLACEHOLDER@@", r"«\textup{[نتيجة 2014]}»")
     s = s.replace("{} ", "{} ").replace("{}،", "،").replace("{}.", ".").replace("{}»", "»")
