@@ -27,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
   ملفات `results/conf2014/` للقراءة فقط. مرجع سلامة مخرجات الطور 2 هو commit `86c0885` (D-97). `--phase 2` ممنوع في التأكيدي،
   و`--resume` هو المسار الوحيد بعد تعطل بيئي.
 - **لا رقم يدوي في الأطروحة:** كل رقم يأتي من `results/` عبر `scripts/thesis/`. أرقام الواجهة توضيحية ولا يُستشهد بها.
-- **سجل القرارات D-01…D-150** في `.claude/skills/academic-supervisor-basel-alkhatib/references/thesis-context.md`، والـADR في
+- **سجل القرارات D-01…D-155** في `.claude/skills/academic-supervisor-basel-alkhatib/references/thesis-context.md`، والـADR في
   `docs/decisions/` (ADR-004 يسود عند التعارض)، والمحاضر في `docs/meetings/`. قاعدة الفريق: لا قرار افتراضي؛ ما لا نص فيه يُحسم
   بمهارة المشرف المحاكى `academic-supervisor-basel-alkhatib`، ويُراجَع بمهارة `peer-reviewer-colleague`.
   محضر المناقشة التجريبية وتصويباتها في `docs/defense/`، والجلسة الثانية على النسخة المصحّحة وقرارها في `docs/defense/session2/`، والثالثة على النسخة الأخيرة وقرارها (4.00، قبول مع تعديلات طفيفة وشرط جديد أ-9) في `docs/defense/session3/`.
@@ -134,7 +134,7 @@ python3 scripts/build_pptx.py                           # عرض المناقش�
 ## نسخة LaTeX من الأطروحة (`thesis-latex/`)
 
 نسخة ثانية من الأطروحة، أُعيدت صياغتها كاملة بـLaTeX (XeLaTeX + polyglossia + biblatex-ieee) على الفرع `kk_auto_/beautiful-curie-aykso7`.
-لا تغيّر رقماً ولا حكماً، وخط Word أعلاه لم يُمسّ ويبقى السجل المرجعي للنص المسجل. قراراتها D-136…D-150 في
+لا تغيّر رقماً ولا حكماً، وخط Word أعلاه لم يُمسّ ويبقى السجل المرجعي للنص المسجل. قراراتها D-136…D-155 في
 `docs/meetings/2026-11-29-meeting-latex-edition.md`. **مسودة أداة**: تنتظر تبنّي الطالب واعتماد المشرف الفعلي (`thesis-latex/README.md`).
 
 ```bash

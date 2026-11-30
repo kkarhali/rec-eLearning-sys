@@ -34,7 +34,7 @@ python3 scripts/thesis/latex/lint_numbers.py        # يرفض أي رقم عش�
 cd thesis-latex && latexmk main.tex                 # XeLaTeX + biber (انظر latexmkrc)
 ```
 
-لكل مولّد خيار `--check` يفشل إن كان المجلد المولَّد لا يطابق `results/`. و`gen_values.py` يتوقف إن لم تطابق بصمات الملفات الـ34 المقفلة ملف `results/conf2014/LOCK`، أو إن فشل أحد الفحوص المتقاطعة (211 فحصاً عند آخر تشغيل).
+لكل مولّد خيار `--check` يفشل إن كان المجلد المولَّد لا يطابق `results/`. و`gen_values.py` يتوقف إن لم تطابق بصمات الملفات الـ34 المقفلة ملف `results/conf2014/LOCK`، أو إن فشل أحد الفحوص المتقاطعة (215 فحصاً عند آخر تشغيل).
 
 ## البنية
 
@@ -90,4 +90,4 @@ cd thesis-latex && latexmk main.tex                 # XeLaTeX + biber (انظر 
 
 ## القرارات
 
-ما حُسم لهذه النسخة مسجَّل في `docs/meetings/2026-11-29-meeting-latex-edition.md` (D-136 إلى D-150)، ومراجعة الزميل في `docs/meetings/2026-11-29-peer-review-latex-edition.md`.
+ما حُسم لهذه النسخة مسجَّل في `docs/meetings/2026-11-29-meeting-latex-edition.md` (D-136 إلى D-155)، ومراجعة الزميل في `docs/meetings/2026-11-29-peer-review-latex-edition.md`.
