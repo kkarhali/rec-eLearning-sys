@@ -71,12 +71,12 @@ def v(key: str) -> str:
 
 
 def ci(prefix: str) -> str:
-    return LRE + f"[{raw(prefix + '.lo')}, {raw(prefix + '.hi')}]" + PDF
+    return LRE + f"[{raw(prefix + '.lo')},\u00a0{raw(prefix + '.hi')}]" + PDF
 
 
 def est(prefix: str) -> str:
     """«Δ̄ [lo, hi]» as one left-to-right unit (two adjacent embeddings may be reordered by bidi)."""
-    return LRE + f"{raw(prefix + '.delta')} [{raw(prefix + '.lo')}, {raw(prefix + '.hi')}]" + PDF
+    return LRE + f"{raw(prefix + '.delta')}\u00a0[{raw(prefix + '.lo')},\u00a0{raw(prefix + '.hi')}]" + PDF
 
 
 def pct(key: str) -> str:
@@ -84,7 +84,8 @@ def pct(key: str) -> str:
 
 
 def ltr(text: str) -> str:
-    return LRE + text + PDF
+    """Latin run kept left-to-right; a short one (a formula, a label) is also kept on one line."""
+    return LRE + (text.replace(" ", "\u00a0") if len(text) <= 24 else text) + PDF
 
 
 def cellnum(text: str) -> str:
@@ -134,19 +135,45 @@ class Deck:
         self.notes_words = {}
         self.n = 0
 
-    def slide(self, dark=False):
+    def slide(self, section=None, dark=False):
         self.n += 1
         self.ctx.key = self.n
+        self.section = section
         return B.new_slide(self.ctx, dark=dark)
 
     def finish(self, s, notes, label=None, dark=False, footer=True):
         if footer:
-            B.footer(self.ctx, s, dark)
+            section_footer(s, self.section, dark)
         if label:
             B.decorate(s, {"number_label": label})
         if notes:
             B.set_notes(s, notes.strip(), self.ctx)
             self.notes_words[label or self.n] = len(notes.split())
+
+
+# The argument sequence of the talk; the footer of every main slide shows where the slide stands in it.
+SECTIONS = ["المشكلة وأهميتها", "المراجعة والفجوة", "الأهداف والأسئلة", "الإطار النظري", "المنهجية", "النتائج",
+            "المناقشة", "الإسهامات", "القيود والاستنتاجات"]
+
+
+def section_footer(s, section, dark=False):
+    col = "A7F3D0" if dark else MUTED
+    B.pill(s, RIGHT - 0.75, 6.98, 0.75, 0.32, "SVU", PRIMARY if not dark else CARD,
+           WHITE if not dark else PRIMARY_DARK, 12, name="شعار الجامعة")
+    if section in SECTIONS:
+        line = "  ·  ".join(f"**{x}**" if x == section else x for x in SECTIONS)
+    else:
+        line = section or ""
+    tb = s.shapes.add_textbox(Inches(MX + 1.0), Inches(6.97), Inches(CW - 1.9), Inches(0.34))
+    tb.name = "موضع الشريحة"
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = Inches(0.05)
+    p = tf.paragraphs[0]
+    B.rtl_par(p, "r")
+    B.add_runs(p, line, 10.5, col, bold_color=PRIMARY if not dark else WHITE)
+    tf.vertical_anchor = B.MSO_ANCHOR.MIDDLE
+    B.add_slide_number(s, MX, 6.97, 1.0, 0.34, col)
 
 
 def title(s, text, lead=None, tag=None):
