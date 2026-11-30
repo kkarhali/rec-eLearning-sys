@@ -236,8 +236,7 @@ def summary_md():
     vt = md_table(["الفرضية", "المقارنة", "متوسط الفرق [فاصل 95%]", "p بعد هولم", "الحكم"],
                   [[h, c, u(ci_plain("conf." + k)), raw(f"conf.{k}.pholm"), vd] for h, k, c, vd in VERDICTS],
                   [4, 6, 12, 4, 4])
-    decisions = DECISIONS[:-1] + [("بيان الإفصاح عن استعمال أدوات الذكاء الاصطناعي في صدر الأطروحة", "مراجعته واعتماده"),
-                                  DECISIONS[-1]]
+    decisions = DECISIONS
     return f"""# ملخص تقدّم الرسالة ونتائجها
 
 **{META['thesis_title']}** · كنان محمد قرحالي · إشراف: د. باسل الخطيب · مسودة للاطلاع، {TODAY}
